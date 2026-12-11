@@ -1,43 +1,28 @@
-# PLAN
+# CreditRisk Agent project plan
 
-## Goal
-An MVP that predicts default risk for a Home Credit loan application and explains the
-result in plain language through an LLM agent. The agent is measured against a template baseline.
+Group 3, CSS4007-ENG-5, Narxoz University. The intended user is a bank analyst inspecting the reasons behind a credit-default estimate.
 
-## Scope
-- In scope: `application_train.csv` only, LightGBM model, TreeSHAP reasons, Gemini agent with
-  tool calls, Streamlit app, tests, evaluation on a 20% holdout.
-- Out of scope: bureau/previous_application tables, real customer data, production deployment.
+## Responsibilities agreed in the proposal
 
-## Milestones
-| Date | Milestone | Status |
-|---|---|---|
-| 8 Nov | Group registered (Group 3) | done |
-| 11 Nov | Proposal | done |
-| 16 Nov | Checkpoint: end-to-end rough version, PLAN.md, AGENTS.md, first agent logs | |
-| 6 Dec | Code freeze, tag `v1.0` | |
-| 7-19 Dec | Defense | |
+| Group member | Area assigned in the proposal |
+| --- | --- |
+| Maksym Aidana | Prepare the application data, train LightGBM and evaluate it against logistic regression. |
+| Azat Ayana | Implement the explanation agent, SHAP tools and explanation evaluation. |
+| Toishybekova Arailym | Build the Streamlit interface, write tests and document setup. |
 
-## Tasks
-1. Data pipeline: load, features (ratios, age, employment anomaly), stratified split.
-2. Model: LightGBM with early stopping, logistic-regression baseline, holdout metrics.
-3. Explanations: TreeSHAP via `pred_contrib`, top-5 reasons with readable labels.
-4. Agent: Gemini function calling (score, reasons, feature description), system prompt rules,
-   fallback to the template.
-5. Faithfulness check: probability matches, no features outside the reasons.
-6. Evaluation: 30 cases (10/10/10 by band), auto check, two human raters, summary script.
-7. Streamlit app: pick an application, what-if edits, chart, explanation.
-8. Tests: features, split, SHAP additivity, bands, agent (mocked), evaluation sheet.
-9. Docs: README (clean setup), DECISIONS, REFLECTION, agent logs.
+All three members were assigned the design decisions, reflection and development logs. These assignments describe the proposal. Each person can confirm their actual contribution and AI use in REFLECTION.md and AI_DECLARATION.md.
 
-## Who does what
-| Member | Main part (explains it at the defense) |
-|---|---|
-| Ayana Azatova | _fill_ |
-| Maksym Aidana | _fill_ |
-| Toishybekova Arailym | _fill_ |
+## Implementation and evidence
 
-## Risks
-- Gemini quota or network failure: the template fallback keeps the app working.
-- Class imbalance (~8% defaults): we report PR-AUC as well as ROC-AUC and use risk bands, not one hard threshold.
-- LLM invents facts: the tool-only data rule, the system prompt rules and the automatic checker.
+| Project question | Evidence in this copy |
+| --- | --- |
+| Does the model rank default risk on unseen applications? | A fixed, stratified 20% holdout, an internal early-stopping split and three sets of recorded metrics in eval/results/model_metrics.json. |
+| What explains an individual estimate? | LightGBM TreeSHAP supplies the five largest absolute contributions. Gemini can call the model-score and reason tools. The CLI and UI also support a deterministic template. |
+| Can the analyst inspect a scenario? | The UI applies explicit edits, recomputes the affected model inputs and compares the score with the original application. A local question handler answers supported questions from the displayed model output. |
+| Do the texts represent the tool facts? | Archived model and template outputs, a separate offline evidence check, and two independent rating forms cover the same 30 cases. |
+| Is clarity better than the template? | To be measured by the two independent reviewers, using eval/rubric.md. |
+| How does the score behave across age bands? | New training runs report counts, observed risk, average score, Brier score and error rates for three age bands and records missing age. |
+
+## Dates and available history
+
+The course milestone dates were 8 November (groups), 11 November (proposal), 16 November (checkpoint) and 6 December 2026 (code freeze). The proposal names all three team members. The earliest commit in the public history examined on 11 December is dated 10 December. The stored results describe runs on 10 December. This working copy adds local changes on 11 December, based on public commit `8d6afe2267f5e3e70246df5b080a5c69105c9cec`. A timely public checkpoint, a 6 December freeze tag and a Canvas submission could not be established from this history.

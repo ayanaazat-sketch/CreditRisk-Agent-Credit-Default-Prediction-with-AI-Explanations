@@ -1,141 +1,91 @@
-# CreditRisk Agent: Credit Default Prediction with AI Explanations
+# CreditRisk Agent
 
-CSS4007 final project, Group 3 (Narxoz University).
+Group 3 · CSS4007-ENG-5 · Narxoz University
 
-A LightGBM model predicts the probability that a loan application will default
-(Home Credit Default Risk data). A Gemini agent then explains **why**: it calls tools
-that return the model score and the top SHAP reasons, and writes a short explanation
-for a loan officer. A checker flags any "invented facts" in the text. Everything is
-shown in a Streamlit app.
+A loan analyst can select a Home Credit application, inspect a LightGBM estimate of default risk, read the largest SHAP contributions, and compare an edited scenario with the original. The interface offers a template explanation, a Gemini explanation using tools, and an optional local Ollama explanation. A separate local question box answers supported questions about the displayed model result.
 
-```
-application row -> features -> LightGBM -> probability + risk band
-                                   |
-                          TreeSHAP (pred_contrib) -> top-5 reasons
-                                   |
-             Gemini agent (tools: get_risk_score, get_top_reasons, describe_feature)
-                                   |
-                explanation -> faithfulness check -> Streamlit UI
+## Inspect a recorded case immediately
+
+From the project folder, run the command below with Python 3.10 or newer. It prints the recorded score, top reasons, template and Gemini texts for one real holdout case and answers the question locally. Change the case number to inspect any of the 30 examples. This replay needs only Python's standard library. The interactive demo below supports editing inputs and computing new predictions.
+
+```sh
+python scripts/audit_explanations.py --case 23 --question "Which factors lower risk?"
 ```
 
-## Setup from scratch (clean machine)
+## Start a synthetic demo
 
-Needs Python 3.10+.
+Extract the project ZIP and open a terminal in the folder containing this README. Use Python 3.10 or newer (3.12 recommended) and run:
 
-```bash
-git clone https://github.com/ayanaazat-sketch/CreditRisk-Agent-Credit-Default-Prediction-with-AI-Explanations.git
-cd CreditRisk-Agent-Credit-Default-Prediction-with-AI-Explanations
+```sh
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-pip install -e .
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -e .
+python scripts/make_sample_data.py
+python -m creditrisk.train --sample
+python -m streamlit run app.py
 ```
 
-### Data
+On Windows PowerShell activate with `.venv\Scripts\Activate.ps1`. The first two install commands require access to your Python package source. LightGBM also needs its OpenMP runtime on platforms where the wheel relies on a system runtime. The sample generates 5,000 synthetic applications. The template explanation, local questions and what-if edits work offline once the dependencies are available.
 
-Real data (main run): download `application_train.csv` from Kaggle
-"Home Credit Default Risk" (https://www.kaggle.com/c/home-credit-default-risk/data)
-and put it in `data/`. The file is not in the repo (size and Kaggle rules).
+Pick an application and check its probability and risk band. Try **Which factors lower risk?** Then edit a field such as external credit score 2 and ask **What changed?** The application compares the same case before and after the edit. Disabling an override restores the original value, including missing values. The displayed differences are model responses to edits and do not establish the causal effect of a financial decision.
 
-No Kaggle account? Make a synthetic file with the same columns:
+## Explanation providers
 
-```bash
-python scripts/make_sample_data.py      # -> data/sample_application_train.csv
+- **Template** works without a key. It uses the same score and five SHAP reasons as the other providers.
+- **Gemini** uses `get_risk_score` and `get_top_reasons`, with an optional tool for feature descriptions. Copy `.env.example` to `.env`, add your own `GEMINI_API_KEY` and select the Gemini provider in the UI. Only derived facts needed for the explanation are shared, including displayed feature values. Analyst questions, identifiers and full application rows stay local.
+- **Local Ollama** uses an already running localhost Ollama service and an installed local model. Set `OLLAMA_MODEL` to that model's tag. Select Ollama in the UI. It gets the same structured case facts. Requests do not automatically download a model. When the chosen provider is unavailable, the app identifies the template fallback.
+
+## Reproduce the model experiment
+
+Place the full `application_train.csv` in `data/`. It is a 2018 Home Credit competition dataset. The source documentation includes the file size, hash and matching checks for the archived examples. [Data provenance](data/README.md)
+
+```sh
+python scripts/check_source_data.py data/application_train.csv
+python -m creditrisk.train
+python -m creditrisk.evaluate --no-llm
+python -m pytest -q
 ```
 
-### Gemini key (optional)
+Training writes the active bundle and holdout under `artifacts/`. Training another dataset in the same working folder replaces these two local files. Use separate folders to retain both models. Evaluation writes a new run to `artifacts/evaluation/` and preserves the archived results. To evaluate Gemini on the original 30 inputs using your key, run `python scripts/run_agent_eval.py eval/results/agent_eval_template.csv`. This can use provider quota.
 
-```bash
-cp .env.example .env     # then paste your key into GEMINI_API_KEY
+The outer split is stratified 80/20 with seed 42. A further 10% of the development split supplies early stopping. The model uses neither the outcome nor the application ID as a feature. The logistic regression uses the same model inputs as LightGBM. The thresholds for low, medium and high risk are 5% and 15%.
+
+## Results
+
+The archived 10 December experiment used **307,511** applications. The held-out sample contains **61,503** applications with **4,965** defaults (8.07%). The following figures come from that archived training run. The source-file check independently matched the observed outcome and all five displayed feature values for every archived explanation case. [Training metrics](eval/results/model_metrics.json) · [Source-file check](eval/results/source_check.json)
+
+| Holdout metric | LightGBM | Logistic regression | Constant score |
+| --- | ---: | ---: | ---: |
+| ROC AUC | 0.7667 | 0.7446 | 0.5000 |
+| Average precision | 0.2576 | 0.2299 | 0.0807 |
+
+Average precision is the statistic labelled `pr_auc` in the saved file. The recorded model stopped at 344 trees. Newly trained bundles also report results by age group, including the number of cases and outcomes, Brier score, and false-positive and false-negative rates at the high-risk threshold. A missing denominator is reported as null. The archived full-cohort run predates this addition, so it contains no age-group performance estimates.
+
+### How well do the explanations match the model?
+
+Thirty distinct holdout cases were selected, ten per risk band. Each has the original template text and a stored Gemini text, plus the score and ranked SHAP tool facts. The archive records the score and reasons tools for every Gemini case. This case-balanced sample is appropriate for inspecting explanations across bands. Population-wide model metrics use the full holdout.
+
+| New automated check on archived texts | Template | Gemini |
+| --- | ---: | ---: |
+| At least two of the top three feature labels mentioned | 30/30 | 30/30 |
+| Passed the stricter checks | 29/30 | 27/30 |
+| Needs a reader to resolve rounding or wording | 1/30 | 3/30 |
+| Clear mechanical failure | 0/30 | 0/30 |
+
+The case checks cover the displayed probability, band, known feature labels, explicit values, risk directions and unsupported numbers. The earlier checker returned 30/30 for both methods and could pass an answer containing only the percentage. The new check catches that omission. A review flag describes ambiguity in the stored text or precision. Human reviewers still decide clarity, semantic correctness and the number of unsupported claims. [Automatic audit](eval/results/automatic_audit.json)
+
+```sh
+python scripts/audit_explanations.py
+python scripts/ratings.py report
 ```
 
-Without a key the app and evaluation still run. They use the template explainer
-(the baseline) instead of the agent.
+The second command validates both completed forms and writes the human evaluation report. Give one form to each reviewer and follow the rubric before comparing scores. [Human evaluation report](eval/ratings/summary.md) · [Rater 1](eval/ratings/rater1.csv) · [Rater 2](eval/ratings/rater2.csv) · [Rubric](eval/rubric.md)
 
-## Run
+## Scope and authorship
 
-```bash
-python -m creditrisk.train            # real data   (add --sample for the synthetic file, --nrows 50000 for a quick run)
-python -m creditrisk.evaluate         # model metrics + 30-case agent sheet (add --no-llm for offline)
-python scripts/run_agent_eval.py eval/results/agent_eval_template.csv eval/results/agent_eval.csv
-                                      # re-run only the Gemini agent on the saved 30 cases (stdlib only)
-streamlit run app.py                  # the MVP
-pytest                                # tests (use synthetic data, no network)
-```
+The data describe historical loan applications. Current populations, lending policies or missing credit scores may differ. SHAP describes how this fitted model uses a feature. Neither a ranking score nor a local explanation establishes suitability for a credit decision. Excluding gender alone establishes no fairness guarantee. The archived evaluation includes coded IDs, outcomes and selected feature values; keep these separate from personally identifiable records and provider prompts.
 
-Outputs: `artifacts/model.joblib`, `artifacts/holdout.csv`,
-`eval/results/model_metrics.json`, `eval/results/agent_eval.csv`.
+This is a local follow-up to the 11 December GitHub version. The stated Code freeze date was 6 December 2026. [Plan and assigned roles](PLAN.md) · [Decision record](DECISIONS.md) · [Reflection](REFLECTION.md) · [AI-use declaration](AI_DECLARATION.md) · [Development logs](agent-logs/README.md) · [Repository instructions](AGENTS.md)
 
-## Evaluation
-
-**Model.** Stratified 80/20 split (seed 42). The 20% holdout is never used for training.
-We report ROC-AUC and PR-AUC on the holdout for LightGBM against two baselines:
-logistic regression on the same features, and a constant predictor.
-
-**Agent.** Uses 30 holdout applications: 10 low, 10 medium and 10 high risk (seed 42). For each one we
-store the template baseline text and the agent text. An automatic check confirms that the stated
-probability matches the model and that no feature outside the SHAP reasons is mentioned.
-Two team members score each agent text from 1 to 5 on three criteria: reasons correct, clarity
-and no invented facts. The rubric is in `eval/rubric.md`. Then:
-
-```bash
-python -m creditrisk.evaluate --summarize eval/results/agent_eval.csv
-```
-
-Results on the real Kaggle file (`application_train.csv`, 307,511 rows; holdout 61,503 rows,
-default rate 8.07%). Run on 10 Dec 2026, seed 42, LightGBM stopped at 344 trees.
-
-| Model (20% holdout) | ROC-AUC | PR-AUC |
-|---|---|---|
-| **LightGBM (ours)** | **0.767** | **0.258** |
-| Logistic regression baseline | 0.745 | 0.230 |
-| Constant baseline | 0.500 | 0.081 |
-
-Risk bands on the holdout (the bands separate risk well):
-
-| Band | Applications | Actual default rate |
-|---|---|---|
-| Low (< 5%) | 30,081 | 2.6% |
-| Medium (5-15%) | 22,699 | 8.8% |
-| High (>= 15%) | 8,723 | 24.9% |
-
-Most important features (LightGBM gain): average external credit score, employer type,
-loan term, external scores 3 and 2, goods price / loan amount, years employed, age.
-
-Agent evaluation: 30 holdout cases (10 low, 10 medium, 10 high), model `gemini-3.5-flash-lite`,
-run on 10 Dec 2026 (`eval/results/agent_eval.csv`, console output in `agent-logs/`).
-
-| Agent result | Template baseline | Gemini agent |
-|---|---|---|
-| Called the tools before answering | n/a | 30/30 (`get_risk_score > get_top_reasons`) |
-| Stated probability matches the model | 30/30 | 30/30 |
-| No invented features (auto-check) | 30/30 | 30/30 |
-| All 5 SHAP reasons mentioned | 30/30 | 30/30 |
-| Average length | list format | about 102 words of plain sentences |
-| Mean human scores (correct / clarity / no invented) | _fill after rating_ | _fill after rating_ |
-
-The automatic check only proves faithfulness. Whether the agent text is clearer than the
-template is judged by the two human raters (`eval/rubric.md`).
-
-## Repo map
-
-| Path | What |
-|---|---|
-| `src/creditrisk/data.py` | loading, feature engineering, split |
-| `src/creditrisk/train.py` | LightGBM + logistic baseline, saves bundle |
-| `src/creditrisk/explain.py` | TreeSHAP reasons, readable feature labels |
-| `src/creditrisk/agent.py` | Gemini agent with tools, template baseline, faithfulness check |
-| `src/creditrisk/evaluate.py` | model metrics, 30-case agent evaluation, summary |
-| `app.py` | Streamlit MVP |
-| `tests/` | pytest suite (synthetic data, Gemini mocked) |
-| `PLAN.md`, `AGENTS.md`, `DECISIONS.md`, `REFLECTION.md`, `agent-logs/` | process documents |
-| `AI_DECLARATION.md` | what AI tools were used and for what |
-
-## Privacy and limits
-
-- The data has no names, ID numbers, addresses or contact columns. `SK_ID_CURR` is a loan-application ID.
-- Only the probability, risk band and SHAP reasons (feature label, value, direction) are sent to Gemini.
-  No IDs and no full records are sent.
-- `CODE_GENDER` is not used as a feature.
-- This is a course project. It is not a lending tool, and its output must not be the only basis for a credit decision.
-- No secrets are kept in the repo. `.env` is git-ignored.
+The original group proposal records the intended user, dataset, evaluation criteria and assigned roles. [Project proposal](docs/Project-Proposal.docx)

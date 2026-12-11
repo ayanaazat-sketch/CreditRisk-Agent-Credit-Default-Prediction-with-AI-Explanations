@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+data/*.csv
+!data/sample_application_train.csv
+artifacts/*
+!artifacts/.gitkeep
+eval/results/*
+!eval/results/.gitkeep
+!eval/results/model_metrics.json
+!eval/results/agent_eval_template.csv
+!eval/results/agent_eval.csv
+.pytest_cache/
+.DS_Store

@@ -1,0 +1,89 @@
+{
+  "checker_version": 2,
+  "method": "Offline recheck of stored texts against saved tool inputs.",
+  "scope": [
+    "Compare the stated default probability at one decimal percent and the risk band.",
+    "Check for at least two of the top three exact feature labels and compare explicit values and directions.",
+    "Flag numbers outside the supplied facts. Multi-factor statements with ambiguous attribution need a reader.",
+    "A mechanical pass is not a human rating, an invented-fact count, or a measurement of clarity. Unsupported prose and paraphrases can escape detection.",
+    "Saved probabilities have six decimals. Borderline rounding is marked for review when the original precision matters."
+  ],
+  "sheets": {
+    "template": {
+      "input": "agent_eval_template.csv",
+      "sha256": "45af8de9f30915a219f66a51d27f4408f21aba67d4a525cf367fce55617a509c",
+      "rows": 30,
+      "recorded_sources": {
+        "template": 30
+      },
+      "checks": {
+        "pass": 29,
+        "review": 1,
+        "fail": 0
+      },
+      "correct_risk_band": 30,
+      "exact_display_probability": 29,
+      "at_least_two_of_top_three_labels_mentioned": 30,
+      "flagged": [
+        {
+          "case_no": 28,
+          "status": "review",
+          "correct_band": true,
+          "exact_display_probability": false,
+          "top_three_labels_mentioned": 3,
+          "review_reasons": [
+            "saved probability has insufficient precision to resolve rounding"
+          ]
+        }
+      ]
+    },
+    "agent": {
+      "input": "agent_eval.csv",
+      "sha256": "41c0c7ffe189e75f8cf5e4f970c0994d077cafaf7f01ad47987e6cda13ddb1e3",
+      "rows": 30,
+      "recorded_sources": {
+        "gemini": 30
+      },
+      "checks": {
+        "pass": 27,
+        "review": 3,
+        "fail": 0
+      },
+      "correct_risk_band": 30,
+      "exact_display_probability": 30,
+      "at_least_two_of_top_three_labels_mentioned": 30,
+      "flagged": [
+        {
+          "case_no": 1,
+          "status": "review",
+          "correct_band": true,
+          "exact_display_probability": true,
+          "top_three_labels_mentioned": 3,
+          "review_reasons": [
+            "multiple factors in one sentence; check which value and direction belongs to each"
+          ]
+        },
+        {
+          "case_no": 12,
+          "status": "review",
+          "correct_band": true,
+          "exact_display_probability": true,
+          "top_three_labels_mentioned": 3,
+          "review_reasons": [
+            "multiple factors in one sentence; check which value and direction belongs to each"
+          ]
+        },
+        {
+          "case_no": 18,
+          "status": "review",
+          "correct_band": true,
+          "exact_display_probability": true,
+          "top_three_labels_mentioned": 3,
+          "review_reasons": [
+            "check direction for External credit score 3"
+          ]
+        }
+      ]
+    }
+  }
+}

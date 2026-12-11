@@ -17,3 +17,14 @@ Team decisions, with reasons. These are choices we made, not facts about the dat
 | D11 | Days converted to years (age, years employed), 365243 flagged as missing | Readable reasons. 365243 is a placeholder in the data | Keep raw days |
 | D12 | Agent loop written out by hand over the Gemini REST API (standard library), not the google-genai SDK | Every step (model asks for a tool, we run it, we send the result back) is visible and testable; fewer dependencies | SDK automatic function calling |
 | D13 | Model `gemini-3.5-flash-lite` | `gemini-2.5-flash` returned "no longer available to new users" for our new key on 10 Dec 2026; this is the model Google recommended in that error | gemini-3.5-flash |
+
+## Local follow-up on 11 December 2026
+
+| Decision | Reason and evidence |
+| --- | --- |
+| Use the same derived-feature logic for training and interactive edits | Editing a credit amount or external score changes ratios or averages that also enter the model. Preserving missing values keeps an unedited case identical to its original record. |
+| Answer a small set of analyst questions locally | Risk bands, directional contributions and before/after comparisons are available from the model directly. Unsupported questions produce a scoped response. |
+| Separate machine-verifiable findings from human judgments | A matching percentage alone could previously pass the checker. The new audit checks risk band, coverage and explicit facts, and flags ambiguous wording for a reader. |
+| Preserve original run evidence | New evaluator outputs are written to separate local run directories. The archived CSVs and original model metrics remain available for an exact comparison. |
+| Use separate reading forms | The two reviewers can assess the same cases independently, including template alternatives, without seeing one another's scores. Completeness and identity are verified before aggregation. |
+| Audit age groups at the fixed high-risk threshold | Group denominators and error counts support a descriptive comparison. Application outcomes are unsuitable evidence for the effect of an individual feature. |

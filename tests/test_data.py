@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from creditrisk import config as C
-from creditrisk.data import build_features, learn_categories, split, to_model_matrix
+from creditrisk.data import build_features, learn_categories, scenario_row, split, to_model_matrix
 
 
 def _raw():
@@ -50,3 +50,40 @@ def test_split_is_stratified_and_deterministic(sample_csv):
     assert abs(len(h1) / len(df) - 0.2) < 0.01
     assert abs(h1[C.TARGET].mean() - df[C.TARGET].mean()) < 0.01
     assert set(a1[C.ID_COL]).isdisjoint(h1[C.ID_COL])
+
+
+def test_scenario_uses_the_same_features_as_training():
+    raw = _raw().iloc[[0]].copy()
+    original = build_features(raw)
+    edits = {"AMT_INCOME_TOTAL": 120000.0, "AMT_CREDIT": 150000.0,
+             "AMT_ANNUITY": 12000.0, "EXT_SOURCE_2": 0.1}
+    scenario = scenario_row(original, edits)
+    pd.testing.assert_frame_equal(scenario, build_features(raw.assign(**edits)))
+    pd.testing.assert_frame_equal(original, build_features(raw))
+    assert scenario.iloc[0]["GOODS_CREDIT_RATIO"] == 1.8
+    assert np.isclose(scenario.iloc[0]["EXT_SOURCE_MEAN"], 0.4)
+
+
+def test_scenario_preserves_missing_values_and_handles_zero_denominators():
+    raw = _raw().iloc[[0]].copy()
+    raw["EXT_SOURCE_2"] = np.nan
+    original = build_features(raw)
+    pd.testing.assert_frame_equal(scenario_row(original, {}), original)
+    pd.testing.assert_frame_equal(scenario_row(original, {"EXT_SOURCE_2": None}), original)
+    scenario = scenario_row(original, {"AMT_CREDIT": 0.0, "AMT_INCOME_TOTAL": 0.0})
+    assert scenario.iloc[0][["GOODS_CREDIT_RATIO", "CREDIT_INCOME_RATIO", "ANNUITY_INCOME_RATIO"]].isna().all()
+    assert pd.isna(scenario.iloc[0]["EXT_SOURCE_2"])
+    assert np.isclose(scenario.iloc[0]["EXT_SOURCE_MEAN"], 0.55)
+    cleared = scenario_row(build_features(_raw().iloc[[0]]), {"EXT_SOURCE_2": None})
+    assert pd.isna(cleared.iloc[0]["EXT_SOURCE_2"])
+    assert np.isclose(cleared.iloc[0]["EXT_SOURCE_MEAN"], 0.55)
+
+
+def test_scenario_rejects_invalid_overrides():
+    row = build_features(_raw().iloc[[0]])
+    for edit in (
+        {"EXT_SOURCE_2": 1.1}, {"AMT_CREDIT": -1.0}, {"AMT_ANNUITY": float("inf")},
+        {"AMT_INCOME_TOTAL": True}, {"TARGET": 1},
+    ):
+        with np.testing.assert_raises(ValueError):
+            scenario_row(row, edit)

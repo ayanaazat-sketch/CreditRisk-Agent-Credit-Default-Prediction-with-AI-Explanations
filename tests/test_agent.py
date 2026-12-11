@@ -45,8 +45,11 @@ class FakeGemini:
                 {"functionCall": {"name": "get_top_reasons", "args": {"k": 2}}}]}}]}
         tool_out = payload["contents"][-1]["parts"]
         pct = tool_out[0]["functionResponse"]["response"]["default_probability_percent"]
-        lab = tool_out[1]["functionResponse"]["response"]["reasons"][0]["label"]
-        return {"candidates": [{"content": {"parts": [{"text": f"Estimated {pct}% (high). {lab} increases risk."}]}}]}
+        reasons = tool_out[1]["functionResponse"]["response"]["reasons"]
+        text = f"Estimated default probability: {pct}% (high risk). " + " ".join(
+            f"{reason['label']} = {reason['value']} {reason['direction']}." for reason in reasons
+        )
+        return {"candidates": [{"content": {"parts": [{"text": text}]}}]}
 
 
 def test_agent_loop_calls_tools_and_uses_results():
@@ -76,4 +79,5 @@ def test_eval_sheet(trained, tmp_path):
     sheet["rater2_correct"] = 5
     sheet.to_csv(p, index=False)
     s = summarize(p)
-    assert s["n"] == len(sheet) and s["mean_correct"] == 4.5
+    assert s["n"] == len(sheet) and "mean_correct" not in s
+    assert "both completed forms" in s["human_ratings"]

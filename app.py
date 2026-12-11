@@ -16,14 +16,14 @@ except ImportError:
 
 from creditrisk import config as C
 from creditrisk.agent import ClientCase, check_faithfulness, explain
-from creditrisk.data import to_model_matrix
+from creditrisk.data import SCENARIO_FIELDS, scenario_row, to_model_matrix
 from creditrisk.explain import top_reasons
 from creditrisk.model import load_bundle, predict_proba, risk_band
+from creditrisk.questions import answer_question
 
 st.set_page_config(page_title="CreditRisk Agent", layout="wide")
 st.title("CreditRisk Agent")
-st.caption("Default-risk model (LightGBM) + Gemini agent that explains SHAP reasons. "
-           "Model estimate only: it supports, not replaces, a human decision.")
+st.caption("Explore the model’s default estimate and the factors behind it for one application.")
 
 
 @st.cache_resource
@@ -45,26 +45,43 @@ except FileNotFoundError as e:
 with st.sidebar:
     st.header("Application")
     app_id = st.selectbox("Holdout application (SK_ID_CURR)", holdout[C.ID_COL].head(500).tolist())
-    row = holdout[holdout[C.ID_COL] == app_id].copy()
-    st.subheader("What-if: edit key fields")
-    for col, lab in [("AMT_INCOME_TOTAL", "Annual income"), ("AMT_CREDIT", "Loan amount"),
-                     ("AMT_ANNUITY", "Yearly payment"), ("EXT_SOURCE_2", "External score 2")]:
-        v = row.iloc[0][col]
-        row[col] = st.number_input(lab, value=float(v) if pd.notna(v) else 0.0)
-    # keep ratio features consistent with edited amounts
-    row["CREDIT_INCOME_RATIO"] = row["AMT_CREDIT"] / row["AMT_INCOME_TOTAL"].replace(0, float("nan"))
-    row["ANNUITY_INCOME_RATIO"] = row["AMT_ANNUITY"] / row["AMT_INCOME_TOTAL"].replace(0, float("nan"))
-    row["CREDIT_TERM_YEARS"] = row["AMT_CREDIT"] / row["AMT_ANNUITY"].replace(0, float("nan"))
-    use_llm = st.toggle("Use Gemini agent", value=True)
+    original = holdout[holdout[C.ID_COL] == app_id]
+    selected = st.multiselect("What-if fields", list(SCENARIO_FIELDS.values()), key=f"fields_{app_id}")
+    edits = {}
+    for col, label in SCENARIO_FIELDS.items():
+        if label not in selected:
+            continue
+        value = original.iloc[0][col]
+        score_input = col == "EXT_SOURCE_2"
+        edits[col] = st.number_input(
+            label, value=float(value) if pd.notna(value) else None,
+            min_value=0.0, max_value=1.0 if score_input else None,
+            step=0.01 if score_input else 100.0, format="%.6f" if score_input else "%.2f",
+            placeholder="Missing", key=f"edit_{app_id}_{col}",
+        )
+    method = st.selectbox(
+        "Explanation method", ("Offline template", "Gemini", "Local Ollama"),
+        help="Gemini receives the current score, risk band and SHAP factors. "
+             "Ollama requires a configured local model.",
+    )
 
+row = scenario_row(original, edits)
 X = to_model_matrix(row, bundle["category_levels"])
 p = float(predict_proba(bundle, X)[0])
+original_p = p
+if edits:
+    original_X = to_model_matrix(original, bundle["category_levels"])
+    original_p = float(predict_proba(bundle, original_X)[0])
 band = risk_band(p)
 reasons = top_reasons(bundle["model"], X, k=5)
+case = ClientCase(probability=p, band=band, reasons=reasons)
 
 c1, c2 = st.columns([1, 2])
 with c1:
-    st.metric("Default probability", f"{p*100:.1f}%")
+    delta = f"{(p - original_p) * 100:+.2f} percentage points" if edits else None
+    st.metric("Default probability", f"{p*100:.1f}%", delta=delta, delta_color="off")
+    if edits:
+        st.caption(f"Original application: {original_p:.1%}")
     st.metric("Risk band", band.upper())
     st.caption(f"Bands: low < {C.BAND_LOW_MAX:.0%}, medium < {C.BAND_MEDIUM_MAX:.0%}, high otherwise")
 with c2:
@@ -75,12 +92,20 @@ with c2:
 
 st.subheader("Explanation")
 if st.button("Explain"):
-    case = ClientCase(probability=p, band=band, reasons=reasons)
     with st.spinner("Agent is working..."):
-        text, source, calls = explain(case, use_llm=use_llm)
+        provider = "ollama" if method == "Local Ollama" else "gemini"
+        text, source, calls = explain(case, use_llm=method != "Offline template", provider=provider)
     st.write(text)
     chk = check_faithfulness(text, case)
-    st.caption(f"Source: {source}. Tool calls: {' > '.join(calls) or 'none'}. Faithfulness check: "
-               f"{'PASS' if chk['passed'] else 'CHECK'} | probability ok: {chk['probability_ok']} | "
-               f"reasons covered {chk['reasons_covered']}/{chk['reasons_total']} | "
-               f"invented: {', '.join(chk['invented_features']) or 'none'}")
+    st.caption(f"Source: {source}. Tool calls: {' > '.join(calls) or 'none'}. "
+               f"Automated check: {chk['status'].upper()}. "
+               f"Risk probability matched: {chk['probability_ok']}. "
+               f"Factors mentioned: {chk['reasons_covered']}/{chk['reasons_total']}.")
+
+question = st.text_input(
+    "Ask about this application", placeholder="Why is this client high risk?",
+    help="Questions are answered locally. Try “Which factors lower risk?” or “What changed?”",
+    max_chars=180, key=f"question_{app_id}",
+)
+if question.strip():
+    st.write(answer_question(question, case, original_p))

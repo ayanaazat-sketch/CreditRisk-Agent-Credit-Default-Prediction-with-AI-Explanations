@@ -1,10 +1,12 @@
 """Run the Gemini agent on the 30-case sheet made by `python -m creditrisk.evaluate --no-llm`.
 Standard library only (no model needed: the score and SHAP reasons are stored in the sheet).
-Usage: python scripts/run_agent_eval.py eval/results/agent_eval_template.csv eval/results/agent_eval.csv"""
+Usage: python scripts/run_agent_eval.py [source.csv [new_output.csv]]"""
+import argparse
 import csv
 import json
 import os
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -22,15 +24,29 @@ def load_env():
                 os.environ.setdefault(k.strip(), v.strip())
 
 
-def main(src, dst, pause=4.0):
+def main(src, dst=None, pause=4.0):
+    if dst is not None:
+        dst = Path(dst).resolve()
+        archive = ROOT / "eval/results"
+        if dst == archive or archive in dst.parents or dst.exists():
+            raise ValueError("Choose a new output file outside eval/results. Archived evaluations are read-only.")
+    with Path(src).open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    if not rows:
+        raise ValueError("The input case sheet is empty.")
     load_env()
-    rows = list(csv.DictReader(open(src, encoding="utf-8")))
     for i, row in enumerate(rows, 1):
         case = ClientCase(float(row["probability"]), row["band"], json.loads(row["reasons_json"]))
         row.update(run_case(case, use_llm=True))
         print(f"{i}/{len(rows)} {row['band']:6} {row['agent_source']} passed={row['auto_passed']} calls={row['agent_tool_calls']}")
         time.sleep(pause)
-    with open(dst, "w", newline="", encoding="utf-8") as f:
+    if dst is None:
+        runs = ROOT / "artifacts/evaluation"
+        runs.mkdir(parents=True, exist_ok=True)
+        dst = Path(tempfile.mkdtemp(prefix="agent-", dir=runs)) / "agent_eval.csv"
+    else:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+    with dst.open("x", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
@@ -40,4 +56,11 @@ def main(src, dst, pause=4.0):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("src", nargs="?", type=Path, default=ROOT / "eval/results/agent_eval_template.csv")
+    parser.add_argument("dst", nargs="?", type=Path)
+    args = parser.parse_args()
+    try:
+        main(args.src, args.dst)
+    except (OSError, ValueError) as exc:
+        parser.exit(2, f"Evaluation: {exc}\n")

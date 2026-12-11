@@ -1,15 +1,21 @@
 """Loading, cleaning, feature engineering and the train/holdout split."""
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split
 
 from . import config as C
 
 ANOMALY_DAYS_EMPLOYED = 365243  # known placeholder value in Home Credit data
+SCENARIO_FIELDS = {
+    "AMT_INCOME_TOTAL": "Annual income",
+    "AMT_CREDIT": "Loan amount",
+    "AMT_ANNUITY": "Yearly payment",
+    "EXT_SOURCE_2": "External credit score 2",
+}
 
 
 def load_raw(path: str | Path, nrows: int | None = None) -> pd.DataFrame:
@@ -29,6 +35,39 @@ def _safe_div(a: pd.Series, b: pd.Series) -> pd.Series:
     return a / b
 
 
+def _update_financial_features(frame: pd.DataFrame) -> None:
+    """Training and what-if predictions must use identical transformations."""
+    frame["CREDIT_INCOME_RATIO"] = _safe_div(frame["AMT_CREDIT"], frame["AMT_INCOME_TOTAL"])
+    frame["ANNUITY_INCOME_RATIO"] = _safe_div(frame["AMT_ANNUITY"], frame["AMT_INCOME_TOTAL"])
+    frame["CREDIT_TERM_YEARS"] = _safe_div(frame["AMT_CREDIT"], frame["AMT_ANNUITY"])
+    frame["GOODS_CREDIT_RATIO"] = _safe_div(frame["AMT_GOODS_PRICE"], frame["AMT_CREDIT"])
+    frame["EXT_SOURCE_MEAN"] = frame[["EXT_SOURCE_1", "EXT_SOURCE_2", "EXT_SOURCE_3"]].mean(axis=1)
+
+
+def scenario_row(original: pd.DataFrame, edits: dict[str, float | None]) -> pd.DataFrame:
+    """Apply selected edits to one engineered holdout row, preserving missing values."""
+    if len(original) != 1:
+        raise ValueError("Select one application for a what-if prediction.")
+    row = original.copy()
+    changed = False
+    for col, value in edits.items():
+        if col not in SCENARIO_FIELDS:
+            raise ValueError("This field cannot be edited in a scenario.")
+        if value is not None:
+            if isinstance(value, bool) or not isinstance(value, (float, int)):
+                raise ValueError(f"{SCENARIO_FIELDS[col]} must be numeric.")
+            if not math.isfinite(value) or value < 0 or (col == "EXT_SOURCE_2" and value > 1):
+                raise ValueError(f"{SCENARIO_FIELDS[col]} is outside its allowed range.")
+        old = original.iloc[0][col]
+        if (value is None and pd.isna(old)) or (pd.notna(old) and value == old):
+            continue
+        row[col] = np.nan if value is None else value
+        changed = True
+    if changed:
+        _update_financial_features(row)
+    return row
+
+
 def build_features(df: pd.DataFrame) -> pd.DataFrame:
     """Return a new frame with engineered features. Does not touch TARGET/ID."""
     out = df.copy()
@@ -40,11 +79,7 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     days_emp = out["DAYS_EMPLOYED"].where(~anom, np.nan)
     out["AGE_YEARS"] = (-out["DAYS_BIRTH"] / 365.25).round(1)
     out["YEARS_EMPLOYED"] = (-days_emp / 365.25).round(1)
-    out["CREDIT_INCOME_RATIO"] = _safe_div(out["AMT_CREDIT"], out["AMT_INCOME_TOTAL"])
-    out["ANNUITY_INCOME_RATIO"] = _safe_div(out["AMT_ANNUITY"], out["AMT_INCOME_TOTAL"])
-    out["CREDIT_TERM_YEARS"] = _safe_div(out["AMT_CREDIT"], out["AMT_ANNUITY"])
-    out["GOODS_CREDIT_RATIO"] = _safe_div(out["AMT_GOODS_PRICE"], out["AMT_CREDIT"])
-    out["EXT_SOURCE_MEAN"] = out[["EXT_SOURCE_1", "EXT_SOURCE_2", "EXT_SOURCE_3"]].mean(axis=1)
+    _update_financial_features(out)
     return out.drop(columns=C.DROP_AFTER_ENGINEERING)
 
 
@@ -66,4 +101,6 @@ def to_model_matrix(df: pd.DataFrame, levels: dict[str, list[str]]) -> pd.DataFr
 
 def split(df: pd.DataFrame, seed: int = C.SEED):
     """Stratified 80/20 split. The 20% holdout is never used in training."""
+    from sklearn.model_selection import train_test_split
+
     return train_test_split(df, test_size=C.HOLDOUT_SIZE, stratify=df[C.TARGET], random_state=seed)

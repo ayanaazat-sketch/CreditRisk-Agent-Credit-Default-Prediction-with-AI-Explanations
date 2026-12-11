@@ -18,7 +18,7 @@ def contributions(model, X: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(np.asarray(raw), columns=list(X.columns) + ["BIAS"], index=X.index)
 
 
-def _fmt_value(v):
+def format_feature_value(v):
     if v is None or (isinstance(v, float) and np.isnan(v)):
         return "missing"
     if isinstance(v, (float, np.floating)):
@@ -37,7 +37,7 @@ def top_reasons(model, X_row: pd.DataFrame, k: int = 5) -> list[dict]:
         reasons.append({
             "feature": f,
             "label": label(f),
-            "value": _fmt_value(X_row.iloc[0][f]),
+            "value": format_feature_value(X_row.iloc[0][f]),
             "shap": round(s, 4),
             "direction": "increases risk" if s > 0 else "decreases risk",
         })

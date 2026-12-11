@@ -1,7 +1,6 @@
 """Model bundle: predict probability and assign risk band."""
 from __future__ import annotations
 
-import joblib
 import numpy as np
 import pandas as pd
 
@@ -20,6 +19,8 @@ def risk_band(p: float) -> str:
 def load_bundle(path=C.MODEL_PATH) -> dict:
     if not path.exists():
         raise FileNotFoundError(f"{path} not found. Train first: python -m creditrisk.train")
+    import joblib
+
     return joblib.load(path)
 
 

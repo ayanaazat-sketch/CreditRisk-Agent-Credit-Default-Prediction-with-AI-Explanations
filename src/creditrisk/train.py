@@ -23,6 +23,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from . import config as C
 from .data import build_features, learn_categories, load_raw, split, to_model_matrix
+from .subgroups import age_group_metrics
 
 LGB_PARAMS = dict(
     n_estimators=2000, learning_rate=0.03, num_leaves=31, min_child_samples=100,
@@ -79,6 +80,9 @@ def train(data_path, nrows=None, out_model=C.MODEL_PATH, out_holdout=C.HOLDOUT_P
         "logistic_baseline": {"roc_auc": float(roc_auc_score(y_hold, p_lr)),
                               "pr_auc": float(average_precision_score(y_hold, p_lr))},
         "constant_baseline": {"roc_auc": 0.5, "pr_auc": float(y_hold.mean())},
+        "holdout_age_groups": age_group_metrics(
+            zip(holdout_df["AGE_YEARS"], y_hold.tolist(), p_lgb.tolist()), C.BAND_MEDIUM_MAX
+        ),
     }
 
     out_model.parent.mkdir(parents=True, exist_ok=True)

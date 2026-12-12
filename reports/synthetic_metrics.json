@@ -1,0 +1,67 @@
+{
+  "rows_used": 5000,
+  "holdout_rows": 1000,
+  "holdout_default_rate": 0.095,
+  "lightgbm": {
+    "roc_auc": 0.7381564408258214,
+    "pr_auc": 0.21487187031908528,
+    "best_iteration": 17
+  },
+  "logistic_baseline": {
+    "roc_auc": 0.7401570223902297,
+    "pr_auc": 0.24357396654310187
+  },
+  "constant_baseline": {
+    "roc_auc": 0.5,
+    "pr_auc": 0.095
+  },
+  "holdout_age_groups": {
+    "high_risk_threshold": 0.15,
+    "groups": {
+      "under 35": {
+        "applications": 287,
+        "defaults": 25,
+        "observed_default_rate": 0.08710801393728224,
+        "mean_predicted_probability": 0.09601835850178175,
+        "brier_score": 0.07697233080685179,
+        "false_positives": 13,
+        "false_negatives": 22,
+        "false_positive_rate": 0.04961832061068702,
+        "false_negative_rate": 0.88
+      },
+      "35 to under 55": {
+        "applications": 461,
+        "defaults": 41,
+        "observed_default_rate": 0.08893709327548807,
+        "mean_predicted_probability": 0.09180802283411457,
+        "brier_score": 0.07776509373649827,
+        "false_positives": 16,
+        "false_negatives": 38,
+        "false_positive_rate": 0.0380952380952381,
+        "false_negative_rate": 0.926829268292683
+      },
+      "55 or older": {
+        "applications": 252,
+        "defaults": 29,
+        "observed_default_rate": 0.11507936507936507,
+        "mean_predicted_probability": 0.09428016822070055,
+        "brier_score": 0.09866417676687837,
+        "false_positives": 12,
+        "false_negatives": 24,
+        "false_positive_rate": 0.053811659192825115,
+        "false_negative_rate": 0.8275862068965517
+      },
+      "age missing": {
+        "applications": 0,
+        "defaults": 0,
+        "observed_default_rate": null,
+        "mean_predicted_probability": null,
+        "brier_score": null,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_negative_rate": null
+      }
+    }
+  }
+}

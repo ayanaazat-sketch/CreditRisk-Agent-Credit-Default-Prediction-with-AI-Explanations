@@ -1,0 +1,13 @@
+{
+  "source_sha256": "52e96b895b1112e1c853f670e58372719c8441c5ed1c57ac2f7fad559d784f5f",
+  "source_bytes": 166133370,
+  "rows": 307511,
+  "columns": 122,
+  "distinct_application_ids": 307511,
+  "observed_defaults": 24825,
+  "archived_cases": 30,
+  "distinct_archived_ids": 30,
+  "matching_observed_outcomes": 30,
+  "reference_values_checked": 150,
+  "matching_displayed_feature_values": 150
+}

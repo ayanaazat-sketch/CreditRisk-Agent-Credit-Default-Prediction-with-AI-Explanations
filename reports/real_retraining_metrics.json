@@ -1,0 +1,67 @@
+{
+  "rows_used": 307511,
+  "holdout_rows": 61503,
+  "holdout_default_rate": 0.08072776937710356,
+  "lightgbm": {
+    "roc_auc": 0.7666679170622244,
+    "pr_auc": 0.25761507826206814,
+    "best_iteration": 344
+  },
+  "logistic_baseline": {
+    "roc_auc": 0.7446423026201628,
+    "pr_auc": 0.22988870443556567
+  },
+  "constant_baseline": {
+    "roc_auc": 0.5,
+    "pr_auc": 0.08072776937710356
+  },
+  "holdout_age_groups": {
+    "high_risk_threshold": 0.15,
+    "groups": {
+      "under 35": {
+        "applications": 16659,
+        "defaults": 1787,
+        "observed_default_rate": 0.10726934389819318,
+        "mean_predicted_probability": 0.10911118140421007,
+        "brier_score": 0.08583493531885543,
+        "false_positives": 2975,
+        "false_negatives": 782,
+        "false_positive_rate": 0.2000403442711135,
+        "false_negative_rate": 0.43760492445439286
+      },
+      "35 to under 55": {
+        "applications": 30953,
+        "defaults": 2432,
+        "observed_default_rate": 0.07857073627758214,
+        "mean_predicted_probability": 0.07768049184484957,
+        "brier_score": 0.06561280573973798,
+        "false_positives": 3094,
+        "false_negatives": 1404,
+        "false_positive_rate": 0.10848146979418674,
+        "false_negative_rate": 0.5773026315789473
+      },
+      "55 or older": {
+        "applications": 13891,
+        "defaults": 746,
+        "observed_default_rate": 0.05370383701677345,
+        "mean_predicted_probability": 0.05218365570587189,
+        "brier_score": 0.0482478848039886,
+        "false_positives": 484,
+        "false_negatives": 609,
+        "false_positive_rate": 0.03682008368200837,
+        "false_negative_rate": 0.8163538873994638
+      },
+      "age missing": {
+        "applications": 0,
+        "defaults": 0,
+        "observed_default_rate": null,
+        "mean_predicted_probability": null,
+        "brier_score": null,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "false_positive_rate": null,
+        "false_negative_rate": null
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ python scripts/audit_explanations.py --case 23 --question "Which factors lower r
 
 ## Start a synthetic demo
 
-Extract the project ZIP and open a terminal in the folder containing this README. Use Python 3.10 or newer (3.12 recommended) and run:
+Open a terminal in a fresh clone or in the extracted project folder containing this README. Use Python 3.10 or newer (3.12 recommended) and run:
 
 ```sh
 python -m venv .venv
@@ -29,6 +29,12 @@ python -m streamlit run app.py
 On Windows PowerShell activate with `.venv\Scripts\Activate.ps1`. The first two install commands require access to your Python package source. LightGBM also needs its OpenMP runtime on platforms where the wheel relies on a system runtime. The sample generates 5,000 synthetic applications. The template explanation, local questions and what-if edits work offline once the dependencies are available.
 
 Pick an application and check its probability and risk band. Try **Which factors lower risk?** Then edit a field such as external credit score 2 and ask **What changed?** The application compares the same case before and after the edit. Disabling an override restores the original value, including missing values. The displayed differences are model responses to edits and do not establish the causal effect of a financial decision.
+
+### Check the demo
+
+With the offline template selected, click **Explain** and check that the explanation refers to the displayed application. Change external credit score 2 under **What-if fields**, compare the original and updated values, and ask **What changed?** Remove the override to return to the original case. The saved case replay above uses historical inputs, so its score can differ from the synthetic demo.
+
+If macOS reports a missing `libomp.dylib`, install the OpenMP runtime and restart the terminal. If Python reports that it cannot import `creditrisk`, check that the active environment is the one where you installed the project. Run `python -m pytest -q` from the project root to check the application and model tests.
 
 ## Explanation providers
 
@@ -60,7 +66,7 @@ The archived 10 December experiment used **307,511** applications. The held-out 
 | ROC AUC | 0.7667 | 0.7446 | 0.5000 |
 | Average precision | 0.2576 | 0.2299 | 0.0807 |
 
-Average precision is the statistic labelled `pr_auc` in the saved file. The recorded model stopped at 344 trees. Newly trained bundles also report results by age group, including the number of cases and outcomes, Brier score, and false-positive and false-negative rates at the high-risk threshold. A missing denominator is reported as null. The archived full-cohort run predates this addition, so it contains no age-group performance estimates.
+Average precision is the statistic labelled `pr_auc` in the saved file. The recorded model stopped at 344 trees. Newly trained bundles also report results by age group, including the number of cases and outcomes, Brier score, and false-positive and false-negative rates at the high-risk threshold. A missing denominator is reported as null. The original run predates this addition. The [full-data rerun](reports/extended/README.md) includes error rates by age group at the 15% threshold.
 
 ### How well do the explanations match the model?
 
@@ -88,4 +94,8 @@ The data describe historical loan applications. Current populations, lending pol
 
 This is a local follow-up to the 11 December GitHub version. The stated Code freeze date was 6 December 2026. [Plan and assigned roles](PLAN.md) · [Decision record](DECISIONS.md) · [Reflection](REFLECTION.md) · [AI-use declaration](AI_DECLARATION.md) · [Development logs](agent-logs/README.md) · [Repository instructions](AGENTS.md)
 
-The original group proposal records the intended user, dataset, evaluation criteria and assigned roles. [Project proposal](docs/Project-Proposal.docx)
+The original group proposal records the intended user, dataset, evaluation criteria and assigned roles. [Project proposal](Proposal_CreditRisk_Agent-1.docx)
+
+## Extended model analysis
+
+The AI-assisted retraining on the supplied real dataset reproduced the archived AUC results. See [model report](reports/MODEL_EVALUATION.md) and [extended diagnostics](reports/extended/README.md). After full-data training, run `python scripts/extended_analysis.py` from the repository root. The notebook `Model_Analysis.ipynb` is an optional wrapper; it has not been executed separately.

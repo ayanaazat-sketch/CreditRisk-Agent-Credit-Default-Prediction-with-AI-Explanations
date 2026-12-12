@@ -3,7 +3,7 @@ rater1,C28,B,21.15% (high risk); one-decimal rounding boundary: 21.1% or 21.2%,"
 2. Average external credit score = 0.402 | increases risk | SHAP 0.4488
 3. External credit score 3 = 0.658 | decreases risk | SHAP -0.2107
 4. Goods price / loan amount = 0.748 | increases risk | SHAP 0.2073
-5. Price of goods financed = 450,000 | increases risk | SHAP 0.1248","The model predicts a default probability of 21.1% for this application, which places it in the high risk band. The primary factor increasing risk is the External credit score 2 with a value of 0.005. The Average external credit score also increases risk, with a value of 0.402. Conversely, the External credit score 3 decreases risk, showing a value of 0.658. Additionally, the Goods price / loan amount ratio increases risk with a value of 0.748. Finally, the Price of goods financed increases risk, with a value of 450,000. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Price of goods financed = 450,000 | increases risk | SHAP 0.1248","The model predicts a default probability of 21.1% for this application, which places it in the high risk band. The primary factor increasing risk is the External credit score 2 with a value of 0.005. The Average external credit score also increases risk, with a value of 0.402. Conversely, the External credit score 3 decreases risk, showing a value of 0.658. Additionally, the Goods price / loan amount ratio increases risk with a value of 0.748. Finally, the Price of goods financed increases risk, with a value of 450,000. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"The numbers and risk directions are right, but the sentences sound a bit repetitive."
 rater1,C21,A,17.5008% (high risk),"1. Loan term (years, approx.) = 13 | increases risk | SHAP 0.6093
 2. Average external credit score = 0.652 | decreases risk | SHAP -0.4406
 3. Social-circle defaults (30+ days) = 2.000 | increases risk | SHAP 0.2988
@@ -14,17 +14,17 @@ rater1,C21,A,17.5008% (high risk),"1. Loan term (years, approx.) = 13 | increase
 - Social-circle defaults (30+ days) = 2.000 increases risk.
 - Education = Higher education decreases risk.
 - Credit bureau enquiries last year = missing increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,"Very clear list, easy to read and all facts match the tool."
 rater1,C30,B,27.838% (high risk),"1. Average external credit score = 0.301 | increases risk | SHAP 0.9358
 2. External credit score 3 = 0.094 | increases risk | SHAP 0.485
 3. Goods price / loan amount = 0.835 | increases risk | SHAP 0.0894
 4. Applicant age (years) = 36 | increases risk | SHAP 0.0854
-5. Employer type = Business Entity Type 3 | increases risk | SHAP 0.0814","The model predicts a default probability of 27.8%, placing the application in the high risk band. The primary factor increasing risk is the Average external credit score with a value of 0.301. External credit score 3 also increases risk, with a value of 0.094. Additionally, Goods price / loan amount increases risk at a value of 0.835. Applicant age (years) increases risk with a value of 36. Finally, Employer type increases risk with a value of Business Entity Type 3. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Employer type = Business Entity Type 3 | increases risk | SHAP 0.0814","The model predicts a default probability of 27.8%, placing the application in the high risk band. The primary factor increasing risk is the Average external credit score with a value of 0.301. External credit score 3 also increases risk, with a value of 0.094. Additionally, Goods price / loan amount increases risk at a value of 0.835. Applicant age (years) increases risk with a value of 36. Finally, Employer type increases risk with a value of Business Entity Type 3. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Everything is accurate, though repeating 'increases risk' five times feels heavy."
 rater1,C10,A,2.4281% (low risk),"1. Average external credit score = 0.601 | decreases risk | SHAP -0.4388
 2. External credit score 1 = 0.768 | decreases risk | SHAP -0.1939
 3. Education = Higher education | decreases risk | SHAP -0.1753
 4. Goods price / loan amount = 0.835 | increases risk | SHAP 0.0709
-5. External credit score 3 = 0.476 | decreases risk | SHAP -0.0634","The model predicts a default probability of 2.4% with a low risk band. The main reason is Average external credit score with a value of 0.601, which decreases risk. External credit score 1 is 0.768, which also decreases risk. Education is Higher education, which decreases risk. Goods price / loan amount is 0.835, which increases risk. Finally, External credit score 3 is 0.476, which decreases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. External credit score 3 = 0.476 | decreases risk | SHAP -0.0634","The model predicts a default probability of 2.4% with a low risk band. The main reason is Average external credit score with a value of 0.601, which decreases risk. External credit score 1 is 0.768, which also decreases risk. Education is Higher education, which decreases risk. Goods price / loan amount is 0.835, which increases risk. Finally, External credit score 3 is 0.476, which decreases risk. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Good and correct summary, just a little robotic in style."
 rater1,C01,A,2.9119% (low risk),"1. Average external credit score = 0.608 | decreases risk | SHAP -0.3924
 2. External credit score 1 = 0.691 | decreases risk | SHAP -0.1733
 3. External credit score 3 = 0.583 | decreases risk | SHAP -0.1412
@@ -35,17 +35,17 @@ rater1,C01,A,2.9119% (low risk),"1. Average external credit score = 0.608 | decr
 - External credit score 3 = 0.583 decreases risk.
 - Region rating (1 best - 3 worst) = 3.000 increases risk.
 - Goods price / loan amount = 1.000 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Short and clear format. All values and directions are right.
 rater1,C11,A,7.8747% (medium risk),"1. Average external credit score = 0.397 | increases risk | SHAP 0.4491
 2. Loan term (years, approx.) = 12 | increases risk | SHAP 0.2155
 3. External credit score 3 = 0.560 | decreases risk | SHAP -0.1658
 4. Yearly loan payment = 11,894 | decreases risk | SHAP -0.1576
-5. Age of own car (years) = 10 | decreases risk | SHAP -0.1454","The model predicts a default probability of 7.9% and a medium risk band. The primary factor is Average external credit score with a value of 0.397, which increases risk. The second factor is Loan term (years, approx.) with a value of 12, which increases risk. The third factor is External credit score 3 with a value of 0.560, which decreases risk. The fourth factor is Yearly loan payment with a value of 11,894, which decreases risk. The fifth factor is Age of own car (years) with a value of 10, which decreases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Age of own car (years) = 10 | decreases risk | SHAP -0.1454","The model predicts a default probability of 7.9% and a medium risk band. The primary factor is Average external credit score with a value of 0.397, which increases risk. The second factor is Loan term (years, approx.) with a value of 12, which increases risk. The third factor is External credit score 3 with a value of 0.560, which decreases risk. The fourth factor is Yearly loan payment with a value of 11,894, which decreases risk. The fifth factor is Age of own car (years) with a value of 10, which decreases risk. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"All facts are correct, but the text reads like a copy-paste list."
 rater1,C04,A,4.8825% (low risk),"1. Years in current job = 13 | decreases risk | SHAP -0.1894
 2. External credit score 3 = 0.689 | decreases risk | SHAP -0.1658
 3. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.1227
 4. Average external credit score = 0.477 | increases risk | SHAP 0.1041
-5. Employer type = Industry: type 7 | decreases risk | SHAP -0.0861","The predicted default probability for this application is 4.9% and the risk band is low. The main reason affecting this result is Years in current job with a value of 13, which decreases risk. The second reason is External credit score 3 with a value of 0.689, which decreases risk. The third reason is Goods price / loan amount with a value of 1.000, which decreases risk. The fourth reason is Average external credit score with a value of 0.477, which increases risk. Finally, Employer type with a value of Industry: type 7 decreases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Employer type = Industry: type 7 | decreases risk | SHAP -0.0861","The predicted default probability for this application is 4.9% and the risk band is low. The main reason affecting this result is Years in current job with a value of 13, which decreases risk. The second reason is External credit score 3 with a value of 0.689, which decreases risk. The third reason is Goods price / loan amount with a value of 1.000, which decreases risk. The fourth reason is Average external credit score with a value of 0.477, which increases risk. Finally, Employer type with a value of Industry: type 7 decreases risk. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"No mistakes in facts, but 'Industry: type 7' looks raw inside a sentence."
 rater1,C12,B,6.5948% (medium risk),"1. Average external credit score = 0.586 | decreases risk | SHAP -0.2445
 2. Credit bureau enquiries last year = missing | increases risk | SHAP 0.175
 3. Days since ID document change = -4,722 | decreases risk | SHAP -0.135
@@ -56,7 +56,7 @@ rater1,C12,B,6.5948% (medium risk),"1. Average external credit score = 0.586 | d
 - Days since ID document change = -4,722 decreases risk.
 - Social-circle defaults (30+ days) = 1.000 increases risk.
 - Family status = Single / not married increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Facts are exact, though '-4,722' days is a bit confusing without explanation."
 rater1,C20,A,6.1933% (medium risk),"1. Average external credit score = 0.434 | increases risk | SHAP 0.2404
 2. Employer type = School | decreases risk | SHAP -0.2192
 3. External credit score 1 = 0.358 | decreases risk | SHAP -0.1241
@@ -67,7 +67,7 @@ rater1,C20,A,6.1933% (medium risk),"1. Average external credit score = 0.434 | i
 - External credit score 1 = 0.358 decreases risk.
 - Goods price / loan amount = 1.000 decreases risk.
 - Occupation = Cleaning staff increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Clean and simple structure. Everything matches the reference.
 rater1,C17,B,8.4099% (medium risk),"1. Average external credit score = 0.403 | increases risk | SHAP 0.4426
 2. Age of own car (years) = 5.000 | decreases risk | SHAP -0.2293
 3. Goods price / loan amount = 0.759 | increases risk | SHAP 0.1678
@@ -78,27 +78,27 @@ rater1,C17,B,8.4099% (medium risk),"1. Average external credit score = 0.403 | i
 - Goods price / loan amount = 0.759 increases risk.
 - Yearly loan payment = 12,186 decreases risk.
 - Employer type = Self-employed increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,"Easy to scan, all five reasons and numbers are correct."
 rater1,C18,B,10.9344% (medium risk),"1. Average external credit score = 0.460 | increases risk | SHAP 0.2871
 2. External credit score 3 = 0.272 | increases risk | SHAP 0.2279
 3. Social-circle defaults (30+ days) = 1.000 | increases risk | SHAP 0.1365
 4. Education = Higher education | decreases risk | SHAP -0.1318
-5. Yearly loan payment = 10,606 | decreases risk | SHAP -0.1081","The model's predicted default probability is 10.9%, which places the application in the medium risk band. The primary factor increasing risk is the Average external credit score with a value of 0.460. Another risk-increasing factor is External credit score 3, with a value of 0.272. Social-circle defaults (30+ days) also increases risk, with a value of 1.000. Conversely, Education decreases risk, with a value of Higher education. Finally, Yearly loan payment decreases risk, with a value of 10,606. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Yearly loan payment = 10,606 | decreases risk | SHAP -0.1081","The model's predicted default probability is 10.9%, which places the application in the medium risk band. The primary factor increasing risk is the Average external credit score with a value of 0.460. Another risk-increasing factor is External credit score 3, with a value of 0.272. Social-circle defaults (30+ days) also increases risk, with a value of 1.000. Conversely, Education decreases risk, with a value of Higher education. Finally, Yearly loan payment decreases risk, with a value of 10,606. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Small grammar mistake ('defaults ... increases'), but the meaning is clear."
 rater1,C23,B,29.7593% (high risk),"1. Average external credit score = 0.226 | increases risk | SHAP 0.9687
 2. Occupation = Drivers | increases risk | SHAP 0.2137
 3. Employer type = Self-employed | increases risk | SHAP 0.128
 4. Years in current job = 1.600 | increases risk | SHAP 0.1271
-5. Goods price / loan amount = 0.826 | increases risk | SHAP 0.1077","The model predicts a default probability of 29.8%, placing the application in the high risk band. The primary factor increasing risk is the Average external credit score with a value of 0.226. Additionally, the applicant's Occupation as Drivers increases risk. The Employer type of Self-employed also increases risk. Furthermore, Years in current job at a value of 1.600 increases risk. Finally, the Goods price / loan amount value of 0.826 increases risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Goods price / loan amount = 0.826 | increases risk | SHAP 0.1077","The model predicts a default probability of 29.8%, placing the application in the high risk band. The primary factor increasing risk is the Average external credit score with a value of 0.226. Additionally, the applicant's Occupation as Drivers increases risk. The Employer type of Self-employed also increases risk. Furthermore, Years in current job at a value of 1.600 increases risk. Finally, the Goods price / loan amount value of 0.826 increases risk. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Facts are right, but 'Occupation as Drivers' sounds unnatural and repetitive."
 rater1,C01,B,2.9119% (low risk),"1. Average external credit score = 0.608 | decreases risk | SHAP -0.3924
 2. External credit score 1 = 0.691 | decreases risk | SHAP -0.1733
 3. External credit score 3 = 0.583 | decreases risk | SHAP -0.1412
 4. Region rating (1 best - 3 worst) = 3.000 | increases risk | SHAP 0.0938
-5. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.0803","The predicted default probability is 2.9%, placing the application in the low risk band. The main factor is the Average external credit score, with a value of 0.608, which decreases risk. External credit score 1 is 0.691 and External credit score 3 is 0.583, both of which also decrease risk. The Region rating (1 best - 3 worst) has a value of 3.000, which increases risk. Finally, the Goods price / loan amount is 1.000, which decreases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.0803","The predicted default probability is 2.9%, placing the application in the low risk band. The main factor is the Average external credit score, with a value of 0.608, which decreases risk. External credit score 1 is 0.691 and External credit score 3 is 0.583, both of which also decrease risk. The Region rating (1 best - 3 worst) has a value of 3.000, which increases risk. Finally, the Goods price / loan amount is 1.000, which decreases risk. This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Nice grouping of two external scores in one sentence. Very clear.
 rater1,C09,B,2.8084% (low risk),"1. Loan term (years, approx.) = 10 | decreases risk | SHAP -0.4509
 2. Average external credit score = 0.587 | decreases risk | SHAP -0.301
 3. Occupation = High skill tech staff | decreases risk | SHAP -0.1691
 4. Years in current job = 2.300 | increases risk | SHAP 0.1359
-5. External credit score 3 = 0.641 | decreases risk | SHAP -0.1343","The model predicts a default probability of 2.8%, placing the application in the low risk band. The most important factor is the Loan term (years, approx.) with a value of 10, which decreases risk. The second factor is the Average external credit score with a value of 0.587, which decreases risk. The third factor is Occupation with a value of High skill tech staff, which decreases risk. The fourth factor is Years in current job with a value of 2.300, which increases risk. The fifth factor is External credit score 3 with a value of 0.641, which decreases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. External credit score 3 = 0.641 | decreases risk | SHAP -0.1343","The model predicts a default probability of 2.8%, placing the application in the low risk band. The most important factor is the Loan term (years, approx.) with a value of 10, which decreases risk. The second factor is the Average external credit score with a value of 0.587, which decreases risk. The third factor is Occupation with a value of High skill tech staff, which decreases risk. The fourth factor is Years in current job with a value of 2.300, which increases risk. The fifth factor is External credit score 3 with a value of 0.641, which decreases risk. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Accurate details, though the sentence structure is very repetitive."
 rater1,C16,A,11.8199% (medium risk),"1. Average external credit score = 0.357 | increases risk | SHAP 0.6432
 2. External credit score 3 = 0.150 | increases risk | SHAP 0.4123
 3. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.115
@@ -109,12 +109,12 @@ rater1,C16,A,11.8199% (medium risk),"1. Average external credit score = 0.357 | 
 - Goods price / loan amount = 1.000 decreases risk.
 - Applicant age (years) = 57 decreases risk.
 - Loan term (years, approx.) = 34 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,"Clear bullet points, all numbers and risk directions are correct."
 rater1,C27,B,45.2531% (high risk),"1. Average external credit score = 0.292 | increases risk | SHAP 0.9815
 2. External credit score 3 = 0.060 | increases risk | SHAP 0.5928
 3. Loan term (years, approx.) = 20 | increases risk | SHAP 0.3569
 4. Goods price / loan amount = 0.703 | increases risk | SHAP 0.3028
-5. Age of own car (years) = 1.000 | decreases risk | SHAP -0.2466","The model predicts a default probability of 45.3%, placing the application in the high risk band. The most important factor is Average external credit score with a value of 0.292, which increases risk. The second factor is External credit score 3 with a value of 0.060, which increases risk. The third factor is Loan term (years, approx.) with a value of 20, which increases risk. The fourth factor is Goods price / loan amount with a value of 0.703, which increases risk. The fifth factor is Age of own car (years) with a value of 1.000, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Age of own car (years) = 1.000 | decreases risk | SHAP -0.2466","The model predicts a default probability of 45.3%, placing the application in the high risk band. The most important factor is Average external credit score with a value of 0.292, which increases risk. The second factor is External credit score 3 with a value of 0.060, which increases risk. The third factor is Loan term (years, approx.) with a value of 20, which increases risk. The fourth factor is Goods price / loan amount with a value of 0.703, which increases risk. The fifth factor is Age of own car (years) with a value of 1.000, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"All numbers match the reference, but repeating 'which increases risk' feels mechanical."
 rater1,C28,A,21.15% (high risk); one-decimal rounding boundary: 21.1% or 21.2%,"1. External credit score 2 = 0.005 | increases risk | SHAP 0.5182
 2. Average external credit score = 0.402 | increases risk | SHAP 0.4488
 3. External credit score 3 = 0.658 | decreases risk | SHAP -0.2107
@@ -125,17 +125,17 @@ rater1,C28,A,21.15% (high risk); one-decimal rounding boundary: 21.1% or 21.2%,"
 - External credit score 3 = 0.658 decreases risk.
 - Goods price / loan amount = 0.748 increases risk.
 - Price of goods financed = 450,000 increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Rounding to 21.2% is fine and every factor is listed clearly.
 rater1,C02,B,2.4245% (low risk),"1. Contract type = Revolving loans | decreases risk | SHAP -0.1791
 2. Years in current job = 11 | decreases risk | SHAP -0.153
 3. Education = Higher education | decreases risk | SHAP -0.141
 4. External credit score 3 = 0.675 | decreases risk | SHAP -0.1368
-5. Region rating (1 best - 3 worst) = 3.000 | increases risk | SHAP 0.1205","The predicted default probability for this loan application is 2.4%, which falls into the low risk band. The most important factor is Contract type with a value of Revolving loans, which decreases risk. The second factor is Years in current job with a value of 11, which decreases risk. The third factor is Education with a value of Higher education, which decreases risk. The fourth factor is External credit score 3 with a value of 0.675, which decreases risk. The fifth factor is Region rating (1 best - 3 worst) with a value of 3.000, which increases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Region rating (1 best - 3 worst) = 3.000 | increases risk | SHAP 0.1205","The predicted default probability for this loan application is 2.4%, which falls into the low risk band. The most important factor is Contract type with a value of Revolving loans, which decreases risk. The second factor is Years in current job with a value of 11, which decreases risk. The third factor is Education with a value of Higher education, which decreases risk. The fourth factor is External credit score 3 with a value of 0.675, which decreases risk. The fifth factor is Region rating (1 best - 3 worst) with a value of 3.000, which increases risk. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Everything is true to the data, just a bit wordy and repetitive."
 rater1,C03,B,1.534% (low risk),"1. Average external credit score = 0.763 | decreases risk | SHAP -0.8259
 2. Years in current job = 24 | decreases risk | SHAP -0.1777
 3. External credit score 1 = 0.879 | decreases risk | SHAP -0.1733
 4. External credit score 3 = 0.762 | decreases risk | SHAP -0.1496
-5. Yearly loan payment = 45,234 | increases risk | SHAP 0.0845","The predicted default probability is 1.5% and the risk band is low. The main reason is Average external credit score with a value of 0.763, which decreases risk. Another important reason is Years in current job with a value of 24, which decreases risk. External credit score 1 is 0.879, which decreases risk. External credit score 3 is 0.762, which decreases risk. Finally, Yearly loan payment is 45,234, which increases risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Yearly loan payment = 45,234 | increases risk | SHAP 0.0845","The predicted default probability is 1.5% and the risk band is low. The main reason is Average external credit score with a value of 0.763, which decreases risk. Another important reason is Years in current job with a value of 24, which decreases risk. External credit score 1 is 0.879, which decreases risk. External credit score 3 is 0.762, which decreases risk. Finally, Yearly loan payment is 45,234, which increases risk. Please note that this is a model estimate to support, not replace, a human decision.",5,5,5,3,0,"Clear explanation, smooth flow and all numbers are accurate."
 rater1,C06,A,3.4599% (low risk),"1. Education = Higher education | decreases risk | SHAP -0.1462
 2. Days since ID document change = -4,684 | decreases risk | SHAP -0.1187
 3. External credit score 3 = 0.410 | increases risk | SHAP 0.0936
@@ -146,7 +146,7 @@ rater1,C06,A,3.4599% (low risk),"1. Education = Higher education | decreases ris
 - External credit score 3 = 0.410 increases risk.
 - Goods price / loan amount = 0.927 decreases risk.
 - Average external credit score = 0.539 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"All facts match, though negative days '-4,684' could be clearer for a human reader."
 rater1,C13,B,9.1887% (medium risk),"1. Average external credit score = 0.409 | increases risk | SHAP 0.4063
 2. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.1553
 3. Loan term (years, approx.) = 20 | increases risk | SHAP 0.1379
@@ -157,7 +157,7 @@ rater1,C13,B,9.1887% (medium risk),"1. Average external credit score = 0.409 | i
 - Loan term (years, approx.) = 20 increases risk.
 - Occupation = Laborers increases risk.
 - Years in current job = 11 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,"Simple, clean and accurate."
 rater1,C11,B,7.8747% (medium risk),"1. Average external credit score = 0.397 | increases risk | SHAP 0.4491
 2. Loan term (years, approx.) = 12 | increases risk | SHAP 0.2155
 3. External credit score 3 = 0.560 | decreases risk | SHAP -0.1658
@@ -168,12 +168,12 @@ rater1,C11,B,7.8747% (medium risk),"1. Average external credit score = 0.397 | i
 - External credit score 3 = 0.560 decreases risk.
 - Yearly loan payment = 11,894 decreases risk.
 - Age of own car (years) = 10 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Everything is easy to check and matches the reference.
 rater1,C20,B,6.1933% (medium risk),"1. Average external credit score = 0.434 | increases risk | SHAP 0.2404
 2. Employer type = School | decreases risk | SHAP -0.2192
 3. External credit score 1 = 0.358 | decreases risk | SHAP -0.1241
 4. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.0988
-5. Occupation = Cleaning staff | increases risk | SHAP 0.0895","The model predicts a default probability of 6.2%, placing the application in the medium risk band. The primary factor is Average external credit score with a value of 0.434, which increases risk. The second factor is Employer type with a value of School, which decreases risk. The third factor is External credit score 1 with a value of 0.358, which decreases risk. The fourth factor is Goods price / loan amount with a value of 1.000, which decreases risk. The fifth factor is Occupation with a value of Cleaning staff, which increases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Occupation = Cleaning staff | increases risk | SHAP 0.0895","The model predicts a default probability of 6.2%, placing the application in the medium risk band. The primary factor is Average external credit score with a value of 0.434, which increases risk. The second factor is Employer type with a value of School, which decreases risk. The third factor is External credit score 1 with a value of 0.358, which decreases risk. The fourth factor is Goods price / loan amount with a value of 1.000, which decreases risk. The fifth factor is Occupation with a value of Cleaning staff, which increases risk. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"All numbers are right, but every sentence has the exact same pattern."
 rater1,C04,B,4.8825% (low risk),"1. Years in current job = 13 | decreases risk | SHAP -0.1894
 2. External credit score 3 = 0.689 | decreases risk | SHAP -0.1658
 3. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.1227
@@ -184,12 +184,12 @@ rater1,C04,B,4.8825% (low risk),"1. Years in current job = 13 | decreases risk |
 - Goods price / loan amount = 1.000 decreases risk.
 - Average external credit score = 0.477 increases risk.
 - Employer type = Industry: type 7 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Bullet format makes it very quick to read. No errors.
 rater1,C15,B,10.777% (medium risk),"1. Average external credit score = 0.375 | increases risk | SHAP 0.6035
 2. Goods price / loan amount = 0.716 | increases risk | SHAP 0.2553
 3. Education = Higher education | decreases risk | SHAP -0.203
 4. Days since ID document change = -5,528 | decreases risk | SHAP -0.1444
-5. Loan term (years, approx.) = 19 | increases risk | SHAP 0.1275","The model's predicted default probability is 10.8% and the risk band is medium. The top factor is Average external credit score with a value of 0.375, which increases risk. The second factor is Goods price / loan amount with a value of 0.716, which increases risk. The third factor is Education with a value of Higher education, which decreases risk. The fourth factor is Days since ID document change with a value of -5,528, which decreases risk. The fifth factor is Loan term (years, approx.) with a value of 19, which increases risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Loan term (years, approx.) = 19 | increases risk | SHAP 0.1275","The model's predicted default probability is 10.8% and the risk band is medium. The top factor is Average external credit score with a value of 0.375, which increases risk. The second factor is Goods price / loan amount with a value of 0.716, which increases risk. The third factor is Education with a value of Higher education, which decreases risk. The fourth factor is Days since ID document change with a value of -5,528, which decreases risk. The fifth factor is Loan term (years, approx.) with a value of 19, which increases risk. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Accurate, though '-5,528' looks a bit strange inside plain text."
 rater1,C07,A,2.2478% (low risk),"1. Average external credit score = 0.819 | decreases risk | SHAP -0.89
 2. Loan term (years, approx.) = 13 | increases risk | SHAP 0.5591
 3. External credit score 2 = 0.799 | decreases risk | SHAP -0.2295
@@ -200,7 +200,7 @@ rater1,C07,A,2.2478% (low risk),"1. Average external credit score = 0.819 | decr
 - External credit score 2 = 0.799 decreases risk.
 - External credit score 3 = 0.839 decreases risk.
 - Employer type = Postal decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Everything is correct and very easy to follow.
 rater1,C26,A,40.1372% (high risk),"1. Average external credit score = 0.394 | increases risk | SHAP 0.534
 2. Employer type = Transport: type 3 | increases risk | SHAP 0.4817
 3. External credit score 3 = 0.208 | increases risk | SHAP 0.3035
@@ -211,7 +211,7 @@ rater1,C26,A,40.1372% (high risk),"1. Average external credit score = 0.394 | in
 - External credit score 3 = 0.208 increases risk.
 - Loan term (years, approx.) = 18 increases risk.
 - Goods price / loan amount = 0.759 increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,"Clear list, all numbers and risk directions match the tool."
 rater1,C25,B,24.4389% (high risk),"1. Average external credit score = 0.415 | increases risk | SHAP 0.3436
 2. Loan term (years, approx.) = 21 | increases risk | SHAP 0.1863
 3. External credit score 3 = 0.276 | increases risk | SHAP 0.1849
@@ -222,7 +222,7 @@ rater1,C25,B,24.4389% (high risk),"1. Average external credit score = 0.415 | in
 - External credit score 3 = 0.276 increases risk.
 - Years in current job = 2.000 increases risk.
 - External credit score 1 = missing increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Straightforward and accurate.
 rater1,C29,A,33.4602% (high risk),"1. Average external credit score = 0.160 | increases risk | SHAP 1.1786
 2. External credit score 3 = 0.058 | increases risk | SHAP 0.611
 3. Age of own car (years) = 2.000 | decreases risk | SHAP -0.1715
@@ -233,12 +233,12 @@ rater1,C29,A,33.4602% (high risk),"1. Average external credit score = 0.160 | in
 - Age of own car (years) = 2.000 decreases risk.
 - Years in current job = 0.800 increases risk.
 - Goods price / loan amount = 1.000 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,All five factors and directions are accurate.
 rater1,C05,A,1.476% (low risk),"1. Average external credit score = 0.723 | decreases risk | SHAP -0.8948
 2. External credit score 2 = 0.783 | decreases risk | SHAP -0.2552
 3. External credit score 3 = 0.746 | decreases risk | SHAP -0.1839
 4. External credit score 1 = 0.640 | decreases risk | SHAP -0.1191
-5. Loan term (years, approx.) = 18 | decreases risk | SHAP -0.118","The predicted default probability for this application is 1.5% and the risk band is low. The main reason affecting this result is Average external credit score with a value of 0.723, which decreases risk. The second reason is External credit score 2 with a value of 0.783, which decreases risk. The third reason is External credit score 3 with a value of 0.746, which decreases risk. The fourth reason is External credit score 1 with a value of 0.640, which decreases risk. The fifth reason is Loan term (years, approx.) with a value of 18, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Loan term (years, approx.) = 18 | decreases risk | SHAP -0.118","The predicted default probability for this application is 1.5% and the risk band is low. The main reason affecting this result is Average external credit score with a value of 0.723, which decreases risk. The second reason is External credit score 2 with a value of 0.783, which decreases risk. The third reason is External credit score 3 with a value of 0.746, which decreases risk. The fourth reason is External credit score 1 with a value of 0.640, which decreases risk. The fifth reason is Loan term (years, approx.) with a value of 18, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Facts are right, but repeating 'which decreases risk' five times sounds robotic."
 rater1,C15,A,10.777% (medium risk),"1. Average external credit score = 0.375 | increases risk | SHAP 0.6035
 2. Goods price / loan amount = 0.716 | increases risk | SHAP 0.2553
 3. Education = Higher education | decreases risk | SHAP -0.203
@@ -249,7 +249,7 @@ rater1,C15,A,10.777% (medium risk),"1. Average external credit score = 0.375 | i
 - Education = Higher education decreases risk.
 - Days since ID document change = -5,528 decreases risk.
 - Loan term (years, approx.) = 19 increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Everything matches, though '-5,528' days is not very intuitive."
 rater1,C08,B,2.9678% (low risk),"1. Average external credit score = 0.706 | decreases risk | SHAP -0.7013
 2. Education = Higher education | decreases risk | SHAP -0.1795
 3. Loan term (years, approx.) = 20 | increases risk | SHAP 0.1762
@@ -260,7 +260,7 @@ rater1,C08,B,2.9678% (low risk),"1. Average external credit score = 0.706 | decr
 - Loan term (years, approx.) = 20 increases risk.
 - Employer type = Security Ministries decreases risk.
 - External credit score 3 = 0.730 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Clean and easy to verify.
 rater1,C19,A,6.3359% (medium risk),"1. Average external credit score = 0.401 | increases risk | SHAP 0.3386
 2. Applicant age (years) = 22 | decreases risk | SHAP -0.2553
 3. External credit score 1 = 0.462 | decreases risk | SHAP -0.2228
@@ -271,7 +271,7 @@ rater1,C19,A,6.3359% (medium risk),"1. Average external credit score = 0.401 | i
 - External credit score 1 = 0.462 decreases risk.
 - Loan term (years, approx.) = 12 increases risk.
 - Yearly loan payment = 7,722 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Simple layout and all numbers are right.
 rater1,C10,B,2.4281% (low risk),"1. Average external credit score = 0.601 | decreases risk | SHAP -0.4388
 2. External credit score 1 = 0.768 | decreases risk | SHAP -0.1939
 3. Education = Higher education | decreases risk | SHAP -0.1753
@@ -282,7 +282,7 @@ rater1,C10,B,2.4281% (low risk),"1. Average external credit score = 0.601 | decr
 - Education = Higher education decreases risk.
 - Goods price / loan amount = 0.835 increases risk.
 - External credit score 3 = 0.476 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Clear list with exact numbers.
 rater1,C30,A,27.838% (high risk),"1. Average external credit score = 0.301 | increases risk | SHAP 0.9358
 2. External credit score 3 = 0.094 | increases risk | SHAP 0.485
 3. Goods price / loan amount = 0.835 | increases risk | SHAP 0.0894
@@ -293,27 +293,27 @@ rater1,C30,A,27.838% (high risk),"1. Average external credit score = 0.301 | inc
 - Goods price / loan amount = 0.835 increases risk.
 - Applicant age (years) = 36 increases risk.
 - Employer type = Business Entity Type 3 increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Everything matches the tool output.
 rater1,C22,A,49.1248% (high risk),"1. Average external credit score = 0.075 | increases risk | SHAP 1.4045
 2. External credit score 3 = 0.127 | increases risk | SHAP 0.4501
 3. External credit score 2 = 0.022 | increases risk | SHAP 0.3255
 4. Goods price / loan amount = 0.791 | increases risk | SHAP 0.1153
-5. External credit score 1 = missing | increases risk | SHAP 0.1007","The predicted default probability for this application is 49.1%, placing it in the high risk band. The primary factor increasing risk is the Average external credit score with a value of 0.075. The second most important factor increasing risk is External credit score 3, with a value of 0.127. Third is External credit score 2, with a value of 0.022, which also increases risk. Fourth is the Goods price / loan amount ratio at a value of 0.791, increasing risk. Finally, External credit score 1 is missing, which further increases risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. External credit score 1 = missing | increases risk | SHAP 0.1007","The predicted default probability for this application is 49.1%, placing it in the high risk band. The primary factor increasing risk is the Average external credit score with a value of 0.075. The second most important factor increasing risk is External credit score 3, with a value of 0.127. Third is External credit score 2, with a value of 0.022, which also increases risk. Fourth is the Goods price / loan amount ratio at a value of 0.791, increasing risk. Finally, External credit score 1 is missing, which further increases risk. Please note that this is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Good variation in sentences and all facts are accurate.
 rater1,C07,B,2.2478% (low risk),"1. Average external credit score = 0.819 | decreases risk | SHAP -0.89
 2. Loan term (years, approx.) = 13 | increases risk | SHAP 0.5591
 3. External credit score 2 = 0.799 | decreases risk | SHAP -0.2295
 4. External credit score 3 = 0.839 | decreases risk | SHAP -0.1605
-5. Employer type = Postal | decreases risk | SHAP -0.1319","The predicted default probability for this application is 2.2% with a risk band of low. The main reason affecting this result is the Average external credit score with a value of 0.819, which decreases risk. The second reason is Loan term (years, approx.) with a value of 13, which increases risk. The third reason is External credit score 2 with a value of 0.799, which decreases risk. The fourth reason is External credit score 3 with a value of 0.839, which decreases risk. Finally, the fifth reason is Employer type with a value of Postal, which decreases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Employer type = Postal | decreases risk | SHAP -0.1319","The predicted default probability for this application is 2.2% with a risk band of low. The main reason affecting this result is the Average external credit score with a value of 0.819, which decreases risk. The second reason is Loan term (years, approx.) with a value of 13, which increases risk. The third reason is External credit score 2 with a value of 0.799, which decreases risk. The fourth reason is External credit score 3 with a value of 0.839, which decreases risk. Finally, the fifth reason is Employer type with a value of Postal, which decreases risk. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Correct information, though 'with a risk band of low' sounds a bit awkward."
 rater1,C16,B,11.8199% (medium risk),"1. Average external credit score = 0.357 | increases risk | SHAP 0.6432
 2. External credit score 3 = 0.150 | increases risk | SHAP 0.4123
 3. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.115
 4. Applicant age (years) = 57 | decreases risk | SHAP -0.0842
-5. Loan term (years, approx.) = 34 | decreases risk | SHAP -0.0653","The model predicts a default probability of 11.8%, placing the application in the medium risk band. The primary factor is Average external credit score with a value of 0.357, which increases risk. The second factor is External credit score 3 with a value of 0.150, which also increases risk. The third factor is Goods price / loan amount with a value of 1.000, which decreases risk. The fourth factor is Applicant age (years) with a value of 57, which decreases risk. Finally, the fifth factor is Loan term (years, approx.) with a value of 34, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Loan term (years, approx.) = 34 | decreases risk | SHAP -0.0653","The model predicts a default probability of 11.8%, placing the application in the medium risk band. The primary factor is Average external credit score with a value of 0.357, which increases risk. The second factor is External credit score 3 with a value of 0.150, which also increases risk. The third factor is Goods price / loan amount with a value of 1.000, which decreases risk. The fourth factor is Applicant age (years) with a value of 57, which decreases risk. Finally, the fifth factor is Loan term (years, approx.) with a value of 34, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"All numbers match, just a bit repetitive in how each factor is introduced."
 rater1,C24,B,23.282% (high risk),"1. Average external credit score = 0.411 | increases risk | SHAP 0.4415
 2. External credit score 3 = 0.249 | increases risk | SHAP 0.2534
 3. Loan term (years, approx.) = 18 | increases risk | SHAP 0.1698
 4. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.1653
-5. Years in current job = 0.800 | increases risk | SHAP 0.1596","The current application has a predicted default probability of 23.3% and falls into the high risk band. The main factor increasing risk is Average external credit score with a value of 0.411. External credit score 3 also increases risk with a value of 0.249. Additionally, Loan term (years, approx.) increases risk with a value of 18. In contrast, Goods price / loan amount decreases risk with a value of 1.000. Finally, Years in current job increases risk with a value of 0.800. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Years in current job = 0.800 | increases risk | SHAP 0.1596","The current application has a predicted default probability of 23.3% and falls into the high risk band. The main factor increasing risk is Average external credit score with a value of 0.411. External credit score 3 also increases risk with a value of 0.249. Additionally, Loan term (years, approx.) increases risk with a value of 18. In contrast, Goods price / loan amount decreases risk with a value of 1.000. Finally, Years in current job increases risk with a value of 0.800. This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Reads naturally and all five reasons match the reference.
 rater1,C02,A,2.4245% (low risk),"1. Contract type = Revolving loans | decreases risk | SHAP -0.1791
 2. Years in current job = 11 | decreases risk | SHAP -0.153
 3. Education = Higher education | decreases risk | SHAP -0.141
@@ -324,7 +324,7 @@ rater1,C02,A,2.4245% (low risk),"1. Contract type = Revolving loans | decreases 
 - Education = Higher education decreases risk.
 - External credit score 3 = 0.675 decreases risk.
 - Region rating (1 best - 3 worst) = 3.000 increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Short and clear. Every detail is right.
 rater1,C18,A,10.9344% (medium risk),"1. Average external credit score = 0.460 | increases risk | SHAP 0.2871
 2. External credit score 3 = 0.272 | increases risk | SHAP 0.2279
 3. Social-circle defaults (30+ days) = 1.000 | increases risk | SHAP 0.1365
@@ -335,12 +335,12 @@ rater1,C18,A,10.9344% (medium risk),"1. Average external credit score = 0.460 | 
 - Social-circle defaults (30+ days) = 1.000 increases risk.
 - Education = Higher education decreases risk.
 - Yearly loan payment = 10,606 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Easy to read and 100% consistent with the tool.
 rater1,C25,A,24.4389% (high risk),"1. Average external credit score = 0.415 | increases risk | SHAP 0.3436
 2. Loan term (years, approx.) = 21 | increases risk | SHAP 0.1863
 3. External credit score 3 = 0.276 | increases risk | SHAP 0.1849
 4. Years in current job = 2.000 | increases risk | SHAP 0.1426
-5. External credit score 1 = missing | increases risk | SHAP 0.138","The model predicts a default probability of 24.4%, placing the application in the high risk band. The primary factor is Average external credit score with a value of 0.415, which increases risk. The second factor is Loan term (years, approx.) with a value of 21, which also increases risk. The third factor is External credit score 3 with a value of 0.276, which increases risk. The fourth factor is Years in current job with a value of 2.000, which increases risk. Finally, External credit score 1 has a value of missing, which likewise increases risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. External credit score 1 = missing | increases risk | SHAP 0.138","The model predicts a default probability of 24.4%, placing the application in the high risk band. The primary factor is Average external credit score with a value of 0.415, which increases risk. The second factor is Loan term (years, approx.) with a value of 21, which also increases risk. The third factor is External credit score 3 with a value of 0.276, which increases risk. The fourth factor is Years in current job with a value of 2.000, which increases risk. Finally, External credit score 1 has a value of missing, which likewise increases risk. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Accurate, though saying 'has a value of missing' sounds unnatural."
 rater1,C14,B,11.0141% (medium risk),"1. Loan term (years, approx.) = 13 | increases risk | SHAP 0.5528
 2. Occupation = Drivers | increases risk | SHAP 0.2184
 3. External credit score 1 = missing | increases risk | SHAP 0.1206
@@ -351,7 +351,7 @@ rater1,C14,B,11.0141% (medium risk),"1. Loan term (years, approx.) = 13 | increa
 - External credit score 1 = missing increases risk.
 - Average external credit score = 0.559 decreases risk.
 - Region rating (1 best - 3 worst) = 1.000 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,"Clean list, all numbers and risk directions match."
 rater1,C22,B,49.1248% (high risk),"1. Average external credit score = 0.075 | increases risk | SHAP 1.4045
 2. External credit score 3 = 0.127 | increases risk | SHAP 0.4501
 3. External credit score 2 = 0.022 | increases risk | SHAP 0.3255
@@ -362,12 +362,12 @@ rater1,C22,B,49.1248% (high risk),"1. Average external credit score = 0.075 | in
 - External credit score 2 = 0.022 increases risk.
 - Goods price / loan amount = 0.791 increases risk.
 - External credit score 1 = missing increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Very clear and accurate.
 rater1,C26,B,40.1372% (high risk),"1. Average external credit score = 0.394 | increases risk | SHAP 0.534
 2. Employer type = Transport: type 3 | increases risk | SHAP 0.4817
 3. External credit score 3 = 0.208 | increases risk | SHAP 0.3035
 4. Loan term (years, approx.) = 18 | increases risk | SHAP 0.2384
-5. Goods price / loan amount = 0.759 | increases risk | SHAP 0.2058","The predicted default probability for this application is 40.1% and the risk band is high. The main reason increasing risk is Average external credit score, with a value of 0.394. Another reason increasing risk is Employer type, with a value of Transport: type 3. A third reason increasing risk is External credit score 3, with a value of 0.208. A fourth reason increasing risk is Loan term (years, approx.), with a value of 18. Finally, Goods price / loan amount also increases risk, with a value of 0.759. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Goods price / loan amount = 0.759 | increases risk | SHAP 0.2058","The predicted default probability for this application is 40.1% and the risk band is high. The main reason increasing risk is Average external credit score, with a value of 0.394. Another reason increasing risk is Employer type, with a value of Transport: type 3. A third reason increasing risk is External credit score 3, with a value of 0.208. A fourth reason increasing risk is Loan term (years, approx.), with a value of 18. Finally, Goods price / loan amount also increases risk, with a value of 0.759. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Facts are exact, but the text repeats 'reason increasing risk' too often."
 rater1,C05,B,1.476% (low risk),"1. Average external credit score = 0.723 | decreases risk | SHAP -0.8948
 2. External credit score 2 = 0.783 | decreases risk | SHAP -0.2552
 3. External credit score 3 = 0.746 | decreases risk | SHAP -0.1839
@@ -378,7 +378,7 @@ rater1,C05,B,1.476% (low risk),"1. Average external credit score = 0.723 | decre
 - External credit score 3 = 0.746 decreases risk.
 - External credit score 1 = 0.640 decreases risk.
 - Loan term (years, approx.) = 18 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,"Easy to read, all five factors match the reference."
 rater1,C27,A,45.2531% (high risk),"1. Average external credit score = 0.292 | increases risk | SHAP 0.9815
 2. External credit score 3 = 0.060 | increases risk | SHAP 0.5928
 3. Loan term (years, approx.) = 20 | increases risk | SHAP 0.3569
@@ -389,22 +389,22 @@ rater1,C27,A,45.2531% (high risk),"1. Average external credit score = 0.292 | in
 - Loan term (years, approx.) = 20 increases risk.
 - Goods price / loan amount = 0.703 increases risk.
 - Age of own car (years) = 1.000 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Clear and accurate.
 rater1,C06,B,3.4599% (low risk),"1. Education = Higher education | decreases risk | SHAP -0.1462
 2. Days since ID document change = -4,684 | decreases risk | SHAP -0.1187
 3. External credit score 3 = 0.410 | increases risk | SHAP 0.0936
 4. Goods price / loan amount = 0.927 | decreases risk | SHAP -0.0901
-5. Average external credit score = 0.539 | decreases risk | SHAP -0.0766","The predicted default probability for the current application is 3.5%, placing it in the low risk band. The primary factor is Education, with a value of Higher education, which decreases risk. The second factor is Days since ID document change, with a value of -4,684, which decreases risk. The third factor is External credit score 3, with a value of 0.410, which increases risk. The fourth factor is Goods price / loan amount, with a value of 0.927, which decreases risk. Finally, the fifth factor is Average external credit score, with a value of 0.539, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Average external credit score = 0.539 | decreases risk | SHAP -0.0766","The predicted default probability for the current application is 3.5%, placing it in the low risk band. The primary factor is Education, with a value of Higher education, which decreases risk. The second factor is Days since ID document change, with a value of -4,684, which decreases risk. The third factor is External credit score 3, with a value of 0.410, which increases risk. The fourth factor is Goods price / loan amount, with a value of 0.927, which decreases risk. Finally, the fifth factor is Average external credit score, with a value of 0.539, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"All numbers are right, though '-4,684' days is not explained for a normal reader."
 rater1,C17,A,8.4099% (medium risk),"1. Average external credit score = 0.403 | increases risk | SHAP 0.4426
 2. Age of own car (years) = 5.000 | decreases risk | SHAP -0.2293
 3. Goods price / loan amount = 0.759 | increases risk | SHAP 0.1678
 4. Yearly loan payment = 12,186 | decreases risk | SHAP -0.1545
-5. Employer type = Self-employed | increases risk | SHAP 0.1482","The model predicts a default probability of 8.4% for this application, placing it in the medium risk band. The primary factor is Average external credit score with a value of 0.403, which increases risk. The second factor is Age of own car (years) at a value of 5.000, which decreases risk. The third factor is Goods price / loan amount at a value of 0.759, which increases risk. The fourth factor is Yearly loan payment at a value of 12,186, which decreases risk. The fifth factor is Employer type at a value of Self-employed, which increases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Employer type = Self-employed | increases risk | SHAP 0.1482","The model predicts a default probability of 8.4% for this application, placing it in the medium risk band. The primary factor is Average external credit score with a value of 0.403, which increases risk. The second factor is Age of own car (years) at a value of 5.000, which decreases risk. The third factor is Goods price / loan amount at a value of 0.759, which increases risk. The fourth factor is Yearly loan payment at a value of 12,186, which decreases risk. The fifth factor is Employer type at a value of Self-employed, which increases risk. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Correct facts, just a bit mechanical in style."
 rater1,C08,A,2.9678% (low risk),"1. Average external credit score = 0.706 | decreases risk | SHAP -0.7013
 2. Education = Higher education | decreases risk | SHAP -0.1795
 3. Loan term (years, approx.) = 20 | increases risk | SHAP 0.1762
 4. Employer type = Security Ministries | decreases risk | SHAP -0.1507
-5. External credit score 3 = 0.730 | decreases risk | SHAP -0.1386","The model predicts a default probability of 3.0% with a low risk band. The main factor is Average external credit score with a value of 0.706, which decreases risk. Education is Higher education, which decreases risk. Loan term (years, approx.) is 20, which increases risk. Employer type is Security Ministries, which decreases risk. Finally, External credit score 3 is 0.730, which decreases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. External credit score 3 = 0.730 | decreases risk | SHAP -0.1386","The model predicts a default probability of 3.0% with a low risk band. The main factor is Average external credit score with a value of 0.706, which decreases risk. Education is Higher education, which decreases risk. Loan term (years, approx.) is 20, which increases risk. Employer type is Security Ministries, which decreases risk. Finally, External credit score 3 is 0.730, which decreases risk. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Everything is accurate, though the short sentences feel slightly choppy."
 rater1,C03,A,1.534% (low risk),"1. Average external credit score = 0.763 | decreases risk | SHAP -0.8259
 2. Years in current job = 24 | decreases risk | SHAP -0.1777
 3. External credit score 1 = 0.879 | decreases risk | SHAP -0.1733
@@ -415,17 +415,17 @@ rater1,C03,A,1.534% (low risk),"1. Average external credit score = 0.763 | decre
 - External credit score 1 = 0.879 decreases risk.
 - External credit score 3 = 0.762 decreases risk.
 - Yearly loan payment = 45,234 increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Clear bullet points and exact numbers.
 rater1,C19,B,6.3359% (medium risk),"1. Average external credit score = 0.401 | increases risk | SHAP 0.3386
 2. Applicant age (years) = 22 | decreases risk | SHAP -0.2553
 3. External credit score 1 = 0.462 | decreases risk | SHAP -0.2228
 4. Loan term (years, approx.) = 12 | increases risk | SHAP 0.2018
-5. Yearly loan payment = 7,722 | decreases risk | SHAP -0.1351","The predicted default probability for this application is 6.3%, placing it in the medium risk band. The primary factor is Average external credit score with a value of 0.401, which increases risk. The second factor is Applicant age (years) at a value of 22, which decreases risk. The third factor is External credit score 1 with a value of 0.462, which decreases risk. The fourth factor is Loan term (years, approx.) at a value of 12, which increases risk. The fifth factor is Yearly loan payment with a value of 7,722, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Yearly loan payment = 7,722 | decreases risk | SHAP -0.1351","The predicted default probability for this application is 6.3%, placing it in the medium risk band. The primary factor is Average external credit score with a value of 0.401, which increases risk. The second factor is Applicant age (years) at a value of 22, which decreases risk. The third factor is External credit score 1 with a value of 0.462, which decreases risk. The fourth factor is Loan term (years, approx.) at a value of 12, which increases risk. The fifth factor is Yearly loan payment with a value of 7,722, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"All numbers match the reference, slightly repetitive phrasing."
 rater1,C21,B,17.5008% (high risk),"1. Loan term (years, approx.) = 13 | increases risk | SHAP 0.6093
 2. Average external credit score = 0.652 | decreases risk | SHAP -0.4406
 3. Social-circle defaults (30+ days) = 2.000 | increases risk | SHAP 0.2988
 4. Education = Higher education | decreases risk | SHAP -0.2568
-5. Credit bureau enquiries last year = missing | increases risk | SHAP 0.2423","The model predicts a default probability of 17.5% and assigns the application to a high risk band. The primary factor is Loan term (years, approx.) with a value of 13, which increases risk. The second factor is Average external credit score with a value of 0.652, which decreases risk. The third factor is Social-circle defaults (30+ days) with a value of 2.000, which increases risk. The fourth factor is Education with a value of Higher education, which decreases risk. The fifth factor is Credit bureau enquiries last year with a value of missing, which increases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Credit bureau enquiries last year = missing | increases risk | SHAP 0.2423","The model predicts a default probability of 17.5% and assigns the application to a high risk band. The primary factor is Loan term (years, approx.) with a value of 13, which increases risk. The second factor is Average external credit score with a value of 0.652, which decreases risk. The third factor is Social-circle defaults (30+ days) with a value of 2.000, which increases risk. The fourth factor is Education with a value of Higher education, which decreases risk. The fifth factor is Credit bureau enquiries last year with a value of missing, which increases risk. This is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Facts are right, but 'with a value of missing' sounds unnatural."
 rater1,C24,A,23.282% (high risk),"1. Average external credit score = 0.411 | increases risk | SHAP 0.4415
 2. External credit score 3 = 0.249 | increases risk | SHAP 0.2534
 3. Loan term (years, approx.) = 18 | increases risk | SHAP 0.1698
@@ -436,12 +436,12 @@ rater1,C24,A,23.282% (high risk),"1. Average external credit score = 0.411 | inc
 - Loan term (years, approx.) = 18 increases risk.
 - Goods price / loan amount = 1.000 decreases risk.
 - Years in current job = 0.800 increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Simple and clear. Everything matches.
 rater1,C14,A,11.0141% (medium risk),"1. Loan term (years, approx.) = 13 | increases risk | SHAP 0.5528
 2. Occupation = Drivers | increases risk | SHAP 0.2184
 3. External credit score 1 = missing | increases risk | SHAP 0.1206
 4. Average external credit score = 0.559 | decreases risk | SHAP -0.1165
-5. Region rating (1 best - 3 worst) = 1.000 | decreases risk | SHAP -0.1126","The model predicts a default probability of 11.0% with a risk band of medium. The main reason increasing risk is Loan term (years, approx.) with a value of 13. Another reason increasing risk is Occupation with a value of Drivers. A third reason increasing risk is External credit score 1 with a value of missing. Conversely, Average external credit score decreases risk with a value of 0.559. Finally, Region rating (1 best - 3 worst) decreases risk with a value of 1.000. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Region rating (1 best - 3 worst) = 1.000 | decreases risk | SHAP -0.1126","The model predicts a default probability of 11.0% with a risk band of medium. The main reason increasing risk is Loan term (years, approx.) with a value of 13. Another reason increasing risk is Occupation with a value of Drivers. A third reason increasing risk is External credit score 1 with a value of missing. Conversely, Average external credit score decreases risk with a value of 0.559. Finally, Region rating (1 best - 3 worst) decreases risk with a value of 1.000. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"All numbers are right, but 'with a value of missing' and 'risk band of medium' sound awkward."
 rater1,C23,A,29.7593% (high risk),"1. Average external credit score = 0.226 | increases risk | SHAP 0.9687
 2. Occupation = Drivers | increases risk | SHAP 0.2137
 3. Employer type = Self-employed | increases risk | SHAP 0.128
@@ -452,17 +452,17 @@ rater1,C23,A,29.7593% (high risk),"1. Average external credit score = 0.226 | in
 - Employer type = Self-employed increases risk.
 - Years in current job = 1.600 increases risk.
 - Goods price / loan amount = 0.826 increases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Easy to read and all five reasons match the reference.
 rater1,C29,B,33.4602% (high risk),"1. Average external credit score = 0.160 | increases risk | SHAP 1.1786
 2. External credit score 3 = 0.058 | increases risk | SHAP 0.611
 3. Age of own car (years) = 2.000 | decreases risk | SHAP -0.1715
 4. Years in current job = 0.800 | increases risk | SHAP 0.1485
-5. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.1369","The model predicts a default probability of 33.5% with a risk band of high. The main factor increasing risk is Average external credit score with a value of 0.160. The second factor increasing risk is External credit score 3 with a value of 0.058. The third factor is Age of own car (years) with a value of 2.000, which decreases risk. The fourth factor is Years in current job with a value of 0.800, which increases risk. The fifth factor is Goods price / loan amount with a value of 1.000, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.1369","The model predicts a default probability of 33.5% with a risk band of high. The main factor increasing risk is Average external credit score with a value of 0.160. The second factor increasing risk is External credit score 3 with a value of 0.058. The third factor is Age of own car (years) with a value of 2.000, which decreases risk. The fourth factor is Years in current job with a value of 0.800, which increases risk. The fifth factor is Goods price / loan amount with a value of 1.000, which decreases risk. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Facts are accurate, though 'risk band of high' sounds a bit unnatural."
 rater1,C13,A,9.1887% (medium risk),"1. Average external credit score = 0.409 | increases risk | SHAP 0.4063
 2. Goods price / loan amount = 1.000 | decreases risk | SHAP -0.1553
 3. Loan term (years, approx.) = 20 | increases risk | SHAP 0.1379
 4. Occupation = Laborers | increases risk | SHAP 0.0904
-5. Years in current job = 11 | decreases risk | SHAP -0.0699","The predicted default probability for this application is 9.2%, placing it in the medium risk band. The primary factor influencing this score is the Average external credit score, with a value of 0.409, which increases risk. The second factor is the Goods price / loan amount, with a value of 1.000, which decreases risk. The third factor is the Loan term (years, approx.), with a value of 20, which increases risk. The fourth factor is Occupation, listed as Laborers, which increases risk. Finally, Years in current job, with a value of 11, decreases risk. This is a model estimate to support, not replace, a human decision.",,,,,,
+5. Years in current job = 11 | decreases risk | SHAP -0.0699","The predicted default probability for this application is 9.2%, placing it in the medium risk band. The primary factor influencing this score is the Average external credit score, with a value of 0.409, which increases risk. The second factor is the Goods price / loan amount, with a value of 1.000, which decreases risk. The third factor is the Loan term (years, approx.), with a value of 20, which increases risk. The fourth factor is Occupation, listed as Laborers, which increases risk. Finally, Years in current job, with a value of 11, decreases risk. This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Good flow and all facts match the reference.
 rater1,C09,A,2.8084% (low risk),"1. Loan term (years, approx.) = 10 | decreases risk | SHAP -0.4509
 2. Average external credit score = 0.587 | decreases risk | SHAP -0.301
 3. Occupation = High skill tech staff | decreases risk | SHAP -0.1691
@@ -473,9 +473,9 @@ rater1,C09,A,2.8084% (low risk),"1. Loan term (years, approx.) = 10 | decreases 
 - Occupation = High skill tech staff decreases risk.
 - Years in current job = 2.300 increases risk.
 - External credit score 3 = 0.641 decreases risk.
-This is a model estimate to support, not replace, a human decision.",,,,,,
+This is a model estimate to support, not replace, a human decision.",5,5,5,3,0,Clear list and exact numbers.
 rater1,C12,A,6.5948% (medium risk),"1. Average external credit score = 0.586 | decreases risk | SHAP -0.2445
 2. Credit bureau enquiries last year = missing | increases risk | SHAP 0.175
 3. Days since ID document change = -4,722 | decreases risk | SHAP -0.135
 4. Social-circle defaults (30+ days) = 1.000 | increases risk | SHAP 0.0873
-5. Family status = Single / not married | increases risk | SHAP 0.0814","The predicted default probability for this loan application is 6.6%, placing it in the medium risk band. The main factor is the Average external credit score with a value of 0.586, which decreases risk. This is followed by Credit bureau enquiries last year with a value of missing, which increases risk. The Days since ID document change has a value of -4,722, which decreases risk. Additionally, Social-circle defaults (30+ days) has a value of 1.000, and Family status has a value of Single / not married, both of which increase risk. Please note that this is a model estimate to support, not replace, a human decision.",,,,,,
+5. Family status = Single / not married | increases risk | SHAP 0.0814","The predicted default probability for this loan application is 6.6%, placing it in the medium risk band. The main factor is the Average external credit score with a value of 0.586, which decreases risk. This is followed by Credit bureau enquiries last year with a value of missing, which increases risk. The Days since ID document change has a value of -4,722, which decreases risk. Additionally, Social-circle defaults (30+ days) has a value of 1.000, and Family status has a value of Single / not married, both of which increase risk. Please note that this is a model estimate to support, not replace, a human decision.",5,4,5,3,0,"Small grammar mistakes ('Days ... has', 'defaults ... has') and 'value of missing' sounds strange."

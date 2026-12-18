@@ -28,3 +28,7 @@ Team decisions, with reasons. These are choices we made, not facts about the dat
 | Preserve original run evidence | New evaluator outputs are written to separate local run directories. The archived CSVs and original model metrics remain available for an exact comparison. |
 | Use separate reading forms | The two reviewers can assess the same cases independently, including template alternatives, without seeing one another's scores. Completeness and identity are verified before aggregation. |
 | Audit age groups at the fixed high-risk threshold | Group denominators and error counts support a descriptive comparison. Application outcomes are unsuitable evidence for the effect of an individual feature. |
+
+## Development tools and review
+
+The proposal assigned planning and the main code to Claude Code. We used Aside, a Claude-based browser agent, for the initial implementation and training. We then used Codex for local revisions. Ayana found that the first checker accepted `23.4%` as an entire explanation. Codex fixed the checker and added regression coverage. Ayana asked Aside for a second opinion and uploaded the revision. [Review record](agent-logs/2026-12-12_ayana-review.md) · [AI-use declaration](AI_DECLARATION.md)

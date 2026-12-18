@@ -86,13 +86,13 @@ python scripts/audit_explanations.py
 python scripts/ratings.py report
 ```
 
-The second command validates both completed forms and writes the human evaluation report. Give one form to each reviewer and follow the rubric before comparing scores. [Human evaluation report](eval/ratings/summary.md) · [Rater 1](eval/ratings/rater1.csv) · [Rater 2](eval/ratings/rater2.csv) · [Rubric](eval/rubric.md)
+The second command validates both completed forms and writes the human evaluation report. Both reviewers rated the template clearer on average (4.78/5 overall vs 4.33/5 for Gemini). Both methods scored 5/5 for correctness of reasons and factuality. [Human evaluation report](eval/ratings/summary.md) · [Rater 1](eval/ratings/rater1.csv) · [Rater 2](eval/ratings/rater2.csv) · [Rubric](eval/rubric.md)
 
 ## Scope and authorship
 
 The data describe historical loan applications. Current populations, lending policies or missing credit scores may differ. SHAP describes how this fitted model uses a feature. Neither a ranking score nor a local explanation establishes suitability for a credit decision. Excluding gender alone establishes no fairness guarantee. The archived evaluation includes coded IDs, outcomes and selected feature values; keep these separate from personally identifiable records and provider prompts.
 
-This is a local follow-up to the 11 December GitHub version. The stated Code freeze date was 6 December 2026. [Plan and assigned roles](PLAN.md) · [Decision record](DECISIONS.md) · [Reflection](REFLECTION.md) · [AI-use declaration](AI_DECLARATION.md) · [Development logs](agent-logs/README.md) · [Repository instructions](AGENTS.md)
+The course code freeze was 6 December 2026. The public commits and the evaluations described here are dated after that milestone. [Plan and assigned roles](PLAN.md) · [Decision record](DECISIONS.md) · [Reflection](REFLECTION.md) · [AI-use declaration](AI_DECLARATION.md) · [Development logs](agent-logs/README.md) · [Repository instructions](AGENTS.md)
 
 The original group proposal records the intended user, dataset, evaluation criteria and assigned roles. [Project proposal](Proposal_CreditRisk_Agent-1.docx)
 
